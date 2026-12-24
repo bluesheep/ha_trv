@@ -5,7 +5,7 @@ schematic before ordering, and test a board on a current-limited bench supply be
 
 ![The board from the parts side](../../docs/images/wall-box-board.png)
 
-One 90 × 34 mm, two-layer board holds everything in the wall box except the 21700 cell: the
+One 86 × 34 mm, two-layer board holds everything in the wall box except the 21700 cell: the
 ESP32-C6 radio module, charger, 3.3 V supply, room sensor, motor driver, two buttons and two lights.
 JLCPCB fits every part, so there are no chips to solder. The radio's antenna hangs 6 mm past the
 left edge. The [schematic](wall-box-schematic.pdf) is grouped by job.
