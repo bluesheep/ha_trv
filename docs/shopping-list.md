@@ -19,8 +19,8 @@ checking. "Any" means the specification matters, not the brand.
 | N20 motor with encoder, 6 V, about 298:1 | 2 | Stated stall torque of at least 3 kg.cm. Encoder must run at 3.3 V |
 | DRV8833 motor driver module | 1 | Any |
 | INA219 current sensor module | 1 | Any |
-| M5 threaded rod, M5 brass nuts | 1 set | Steel on brass |
-| Thrust bearing F5-10M (5 x 10 x 4 mm) | 2 | Takes the push off the motor's gearbox |
+| M5 x 16 hex screw, 4 mm steel ball, M8 x 6 flat-ended grub screw | 1 of each | The pushing parts. The full list of small screws is in the 3D model |
+| Brass core, collar and drive cup | - | **Don't order yet.** Custom turned parts; measure the valve first |
 | M30x1.5 metal nut or valve adapter | 1 | Try the dead Tuya head first |
 | DS18B20 temperature sensor | 1 | For the pipe |
 | RJ45 breakout board | 2 | One for each end |

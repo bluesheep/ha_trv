@@ -105,11 +105,42 @@ cover the 9.0-14.5 mm range with room to fit the head unloaded.
   hardware, not only in firmware.
 - **Screw:** M5x0.8 or finer. It self-locks, so the valve holds position with
   the motor off. A Tr8x8 printer lead screw would be pushed back by the pin.
-- **Load path:** metal wherever possible (bought M30x1.5 nut, brass screw nut,
-  small thrust bearing). Plastic under constant load near a hot pipe creeps,
-  which would show up as calibration drift.
+- **Load path:** metal from the pin to the collar, so neither the printed parts
+  nor the motor carry the push. Plastic under constant load near a hot pipe
+  creeps, which would show up as calibration drift.
 - **Printed parts:** ASA for the head. PLA is unsuitable because it softens at
   about 60 C. PETG is fine for the wall box.
+
+### First model
+
+The [3D model](https://claude.ai/artifact/RALkuW9bdRywymauzZ2E11) is private to
+its owner. Nothing has been made from it yet.
+
+| Outside | Cut through the middle |
+|---|---|
+| ![The head on its sideways valve, from two sides](images/head-model.png) | ![Section showing the motor, screw, brass core and pin](images/head-section.png) |
+
+- **Size:** 46 mm across, ending about 91 mm beyond the front of the adapter.
+  The motor sits in line with the screw, which sets the length.
+- **How it works:** the motor turns a cup, which turns an M5 screw in a fixed
+  brass core. The screw pushes the pin through a steel ball and a flat steel
+  face. The pusher travels 7 mm.
+- **Cable:** the RJ45 socket faces the floor, so the lead drops straight down.
+- **Printed parts:** shell, inner frame and pusher guide, about 63 g of ASA,
+  with no supports.
+- **Custom metal parts:** brass core, collar and drive cup. These need a lathe
+  or a CNC order, for every head.
+
+| Check | Result |
+|---|---|
+| Parts overlapping | None found, at rest or stepping through the full travel |
+| Brass core at a 450 N motor stall | Estimated pass, safety factor 6.6 (target 2) |
+| Collar at the same load | Rough estimate only, far above target |
+| Grey plastic adapter | **Not tested.** Probably the weak link |
+| Printed fits, heat, motor torque | Not tested |
+
+The pipe temperature sensor should clip to the copper pipe. The plastic adapter
+would insulate one inside the head.
 
 ## Calibration
 

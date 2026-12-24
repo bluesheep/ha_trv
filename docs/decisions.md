@@ -34,6 +34,7 @@
 |---|---|---|
 | Q1 | What does a sleepy Thread device really draw? | Battery size, whether D6 stands |
 | Q2 | How much push can the plastic adapter take before it slips? | Motor force limit |
+| Q5 | Can bought metal parts replace the three custom ones? | Cost and effort per head |
 | Q3 | Does the Waveshare 1.28 board sleep at a low enough current? | Ready-made board or bare display |
 | Q4 | Can the dead Tuya head supply an M30 nut and gears? | First rig |
 

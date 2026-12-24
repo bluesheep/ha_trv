@@ -19,5 +19,9 @@ Later in the same session:
   has **not been compiled**: the session could not reach Espressif's download
   server. It has not run on hardware either.
 
-**Next:** order the radio test parts from [shopping-list.md](shopping-list.md),
+- The valves look like Danfoss RA, all with the same clamp-on M30 adapter.
+- Made the first 3D model of the valve head and checked its fit, motion and
+  metal strength. Its valve sizes come from photos.
+
+**Next:** decide whether to avoid custom metal parts, order the radio test parts from [shopping-list.md](shopping-list.md),
 measure two valves, and open the dead Tuya head.
