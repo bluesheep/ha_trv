@@ -12,6 +12,18 @@ SOT23 = "Package_TO_SOT_SMD:SOT-23"
 NC = None
 
 # block -> title and note printed on the schematic
+# JLCPCB / LCSC part numbers, checked for stock and pinout on 24 December 2026
+LCSC = {
+    "J1": "C131337", "J2": "C189893", "J3": "C160411", "J4": "C86577", "J5": "C160404",
+    "Q1": "C15127", "Q2": "C15127", "Q3": "C8545", "U1": "C50506", "U2": "C87469", "U3": "C2836319",
+    "F1": "C151135", "F2": "C70065",
+    "R1": "C25803", "R2": "C25803", "R7": "C25803", "R8": "C25804", "R9": "C25804", "R10": "C23162",
+    "R11": "C21190", "R12": "C21190", "R13": "C22775",
+    "R3": "C17928", "R4": "C17928", "R5": "C17928", "R6": "C25334",
+    "C1": "C15850", "C2": "C15850", "C3": "C15850", "C4": "C14663", "C7": "C14663",
+    "C5": "C23630", "C6": "C57112", "C8": "C15849",
+}
+
 BLOCKS = {
     "power": ("Battery input", "The cell's own fuse and the 60 C cut-off are in the lead to J1.\n"
               "Q1 blocks a reversed cell while USB is unplugged."),
@@ -26,9 +38,9 @@ BLOCKS = {
 }
 
 
-def part(ref, value, symbol, footprint, block, pins, desc, lcsc="", fit=True):
+def part(ref, value, symbol, footprint, block, pins, desc, fit=True):
     return dict(ref=ref, value=value, symbol=symbol, footprint=footprint,
-                block=block, pins=pins, desc=desc, lcsc=lcsc, fit=fit)
+                block=block, pins=pins, desc=desc, lcsc=LCSC.get(ref, ""), fit=fit)
 
 
 def res(ref, value, a, b, block, desc="0603 1%", fp=R0603):
@@ -88,10 +100,10 @@ PARTS = [
     cap("C7", "100nF", "3V3", "sense", "0603 X7R"),
     # Valve head
     part("J4", "VALVE HEAD", "Connector:RJ45",
-         "Connector_RJ:RJ45_Amphenol_54602-x08_Horizontal", "head",
+         "wall-box:RJ45_Connfly_DS1128-05_Horizontal", "head",
          {"1": "MOTOR_A", "2": "MOTOR_B", "3": "ENC_A_CABLE", "4": "ENC_B_CABLE",
           "5": "HEAD_3V3", "6": "GND", "7": "PIPE_CABLE", "8": "GND"},
-         "RJ45 jack, unshielded, through-hole (Amphenol 54602-908LF or same pattern)"),
+         "RJ45 jack, unshielded, through-hole, Connfly DS1128-05-S8B8P"),
     part("Q2", "AO3401A", "Transistor_FET:AO3401A", SOT23, "head",
          {"1": "Q2_G", "2": "3V3", "3": "HEAD_SW"}, "P-channel MOSFET, SOT-23"),
     part("Q3", "2N7002", "Transistor_FET:2N7002", SOT23, "head",

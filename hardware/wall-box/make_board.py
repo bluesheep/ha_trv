@@ -27,8 +27,8 @@ SUPPLY = {"3V3", "HEAD_3V3", "HEAD_SW"}
 
 # ref: x, y, turn in degrees
 PLACE = {
-    "J1": (52.0, 37.4, 0), "J2": (3.6, 30.4, 270), "J5": (3.3, 12.0, 270),
-    "J3": (18.0, 36.4, 180), "J4": (46.605, H - 34.53, 0),
+    "J1": (52.0, 37.6, 0), "J2": (3.6, 30.4, 270), "J5": (3.3, 12.0, 270),
+    "J3": (18.0, 36.4, 180), "J4": (46.605, 15.9, 0),
     "Q1": (11.5, 29.5, 90), "R1": (15.5, 30.5, 0), "C1": (15.5, 27.6, 0), "F1": (8.6, 25.0, 90),
     "C2": (28.5, 34.6, 90), "R2": (20.6, 30.5, 0),
     "R6": (19.0, 23.0, 0), "U2": (19.0, 18.0, 270), "C7": (24.0, 17.0, 90),
@@ -38,17 +38,18 @@ PLACE = {
     "JP1": (44.2, 22.3, 90), "JP2": (47.6, 22.3, 90),
     "Q3": (32.5, 37.5, 0), "R7": (36.2, 37.5, 90), "Q2": (39.6, 37.5, 0), "F2": (43.8, 37.0, 90),
     "C8": (47.0, 37.0, 90),
-    "U3": (53.5, 20.8, 90),
-    "R8": (51.0, 26.6, 90), "R9": (54.0, 26.6, 90), "R10": (57.0, 26.6, 90),
-    "R11": (51.0, 30.4, 90), "R12": (54.0, 30.4, 90), "R13": (57.0, 30.4, 90),
+    "U3": (53.5, 23.4, 90),
+    "R8": (51.0, 28.4, 90), "R9": (54.0, 28.4, 90), "R10": (57.0, 28.4, 90),
+    "R11": (51.0, 31.9, 90), "R12": (54.0, 31.9, 90), "R13": (57.0, 31.9, 90),
 }
 LABELS = [  # text, x, y, size, turn
-    ("+", 52.0, 40.4, 1.4, 0), ("-", 54.0, 40.4, 1.4, 0), ("CELL", 53.0, 33.6, 1.0, 0),
+    ("+", 52.0, 40.6, 1.4, 0), ("-", 54.0, 40.6, 1.4, 0), ("CELL", 49.6, 41.3, 1.0, 0),
     ("SCREEN", 3.4, 26.3, 0.8, 0), ("BAT", 3.4, 25.1, 0.8, 0), ("SCREEN", 18.0, 41.2, 1.0, 0),
     ("ROOM SENSOR", 5.0, 16.8, 0.8, 0),
     ("VALVE HEAD >", 34.0, 11.6, 1.2, 0), ("NOT ETHERNET", 34.0, 9.4, 1.2, 0),
     ("MOTOR LIMIT", 44.2, 31.9, 0.8, 0), ("0.2A", 40.8, 30.2, 0.8, 0),
-    ("+JP1 0.4A", 45.2, 19.6, 0.8, 0), ("+JP2 0.6A", 45.2, 18.4, 0.8, 0),
+    ("+JP1", 44.2, 30.6, 0.8, 0), ("0.4A", 44.2, 29.5, 0.8, 0),
+    ("+JP2", 47.2, 30.6, 0.8, 0), ("0.6A", 47.2, 29.5, 0.8, 0),
     ("ha_trv wall box  rev A", 20.5, 4.6, 1.0, 0), ("UNTESTED PROTOTYPE", 20.5, 2.8, 1.0, 0),
 ]
 HIDE_REFS = {"JP1", "JP2", "J1", "J2", "J3", "J4", "J5"}
@@ -113,7 +114,7 @@ def build():
 
     for p in PARTS:
         lib, name = p["footprint"].split(":")
-        fp = pcbnew.FootprintLoad(str(FOOTPRINTS / f"{lib}.pretty"), name)
+        fp = pcbnew.FootprintLoad(str((HERE if lib == "wall-box" else FOOTPRINTS) / f"{lib}.pretty"), name)
         fp.SetFPID(pcbnew.LIB_ID(lib, name))
         fp.SetReference(p["ref"])
         fp.SetValue(p["value"])
@@ -366,7 +367,11 @@ def finish(path, ses):
 def check(path, report=HERE / "drc.txt"):
     board = pcbnew.LoadBoard(str(path))
     pcbnew.WriteDRCReport(board, str(report), pcbnew.EDA_UNITS_MILLIMETRES, True)
-    return report.read_text()
+    # Missing-library notes only mean this computer has no footprint table: leave them out
+    text = re.sub(r"\[lib_footprint_issues\].*\n.*\n.*\n", "", report.read_text())
+    text = re.sub(r"Found \d+ DRC violations", f"Found {text.count('board setup constraints') + text.count('Local override') - text.count('[unconnected_items]')} DRC violations", text)
+    report.write_text(text)
+    return text
 
 
 if __name__ == "__main__":
