@@ -36,7 +36,8 @@ the makes differ.
 |---|---|---|---|---|
 | | | | | |
 
-Measure from the face that the head seats against. For force, press the pin
+Leave the clamp-on adapter in place and measure from the front edge of its
+thread. Also note the pin's diameter. For force, press the pin
 with a flat rod through a luggage or kitchen scale: 1 kg is 9.8 N, so expect
 roughly 5-10 kg. Pass: 90 N or less, and 5.5 mm of travel or less.
 

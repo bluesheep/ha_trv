@@ -66,15 +66,21 @@ Those figures came from search excerpts, so check them against the datasheets.
 Design targets: **120 N** of push and **at least 7 mm** of travel, enough to
 cover the 9.0-14.5 mm range with room to fit the head unloaded.
 
-- **Valve connection:** a separate, swappable mount. M30x1.5 comes first, as the
-  usual UK thread, but it is **not confirmed** here: the existing heads seem to
-  clamp on, which could mean grooved valve necks (such as Danfoss RA) instead.
+- **Valve connection:** an M30x1.5 collar. The valve photographed looks like a
+  Danfoss RA type: no thread of its own, but a plastic adapter clamped to its
+  neck provides one. The adapter stays on and the new head screws onto it.
+- **Orientation:** the valve is horizontal, so the head sticks out sideways and
+  its weight hangs from the adapter. It should be light and short.
+- **Valve pin:** about 2 mm across, judging by the photo. The plunger needs a
+  flat metal face, since plastic would dent, and a close guide so that it never
+  pushes the pin sideways.
 - **Motor:** 6 V N20 geared DC motor with a magnetic encoder, about 298:1. Look
   for at least 3 kg.cm stall torque: listings for the "same" motor range from
   about 1 to 10. That gives a 2.3x margin straight from the cell, with no boost
   converter.
 - **Force limit:** that motor could push with roughly 280-450 N if it stalled,
-  enough to damage a valve or the head. The driver must limit current in
+  enough to damage a valve or the head, or push the head off its plastic
+  adapter. The driver must limit current in
   hardware, not only in firmware.
 - **Screw:** M5x0.8 or finer. It self-locks, so the valve holds position with
   the motor off. A Tr8x8 printer lead screw would be pushed back by the pin.

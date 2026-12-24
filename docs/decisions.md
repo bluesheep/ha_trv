@@ -13,7 +13,7 @@
 | D7 | Flat Cat6 lead between head and box | Proposed | Eight wires, unobtrusive, any length off the shelf |
 | D8 | Control loop runs in the wall box | Proposed | Heating survives a Home Assistant or network failure |
 | D9 | DRV8214 motor driver on the PCB | Proposed | Senses current and stall, and counts motor turns. If that proves accurate, the encoder can go |
-| D10 | Swappable valve mount, M30x1.5 first | Proposed | The existing heads seem to clamp on, so M30x1.5 is not confirmed for these valves |
+| D10 | M30x1.5 collar, screwed onto the existing adapters | Confirmed on one valve by photo | The clamp seen on the valve is an adapter with an M30-size thread on its outer end. It stays in place |
 | D11 | Round touch screen on the wall box | Agreed in principle | Local control. Must stay off until touched |
 | D12 | ZBT-2 as the Thread border router | Proposed | Separate from the working Zigbee network |
 
@@ -33,7 +33,8 @@
 | # | Question | Affects |
 |---|---|---|
 | Q1 | What does a sleepy Thread device really draw? | Battery size, whether D6 stands |
-| Q2 | With a head removed, is the valve neck threaded (M30x1.5) or grooved for a clamp? Is an adapter fitted? | D10, mount design |
+| Q2 | Do the other valves have the same clamp-on adapter? | D10 |
+| Q5 | How much push can the plastic adapter take before it slips? | Motor force limit |
 | Q3 | Does the Waveshare 1.28 board sleep at a low enough current? | Ready-made board or bare display |
 | Q4 | Can the dead Tuya head supply an M30 nut and gears? | First rig |
 
