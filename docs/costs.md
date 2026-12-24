@@ -6,10 +6,10 @@ about 1.277 USD.
 
 | | One radiator | Eight radiators |
 |---|---|---|
-| Wall box parts | 176-190 | 542-557 |
+| Wall box parts | 162-178 | 365-383 |
 | Valve head parts | 38-50 | 201-213 |
 | Shared small parts and delivery | 57-84 | 74-114 |
-| **Total** | **271-324** | **816-883**, about 102-110 each |
+| **Total** | **257-312** | **640-710**, about 80-89 each |
 | Radio and motor tests, bought once | 70-77 | the same |
 
 The first one is dear because it carries whole spools, packs and a minimum board
@@ -20,18 +20,15 @@ order. Tools are not included. A Nordic PPK2 for the sleep-current test is about
 
 | Item | For one | Cost for one | Cost for eight | Notes |
 |---|---|---|---|---|
-| [Waveshare screen board](https://www.waveshare.com/esp32-c6-touch-lcd-1.28.htm), no metal case | 1 | 18.80 | 150.40 | 19.99 USD plus VAT |
-| Circuit board, assembled (JLCPCB) | 2 of 5 | 59.00-73.00 | 95.00-110.00 | Estimate, see below |
+| Circuit board, fully assembled (JLCPCB) | 2 of 5 | 80.00-94.00 | 141.00-155.00 | Estimate, see below. Two are fitted with parts, as that is the minimum. Ten for eight radiators |
 | [Protected EVE 21700, button top](https://battery101.co.uk/products/eve-21700-5000mah-3-6v-li-ion-button-top-with-protection) | 1 | 9.65 | 77.20 | About 21 x 76 mm. Button height not stated |
+| [Thin-film 10 k thermistor, B3950](https://coolcomponents.co.uk/products/ultra-thin-10k-thermistor-b3950-ntc) | 1 | 1.99 | 15.92 | Goes on the cell. Comes without a plug |
+| JST XH 2-pin leads, for the thermistor | 1 | 1.00-3.00 | 4.00-8.00 | My estimate |
 | [KSD9700 cut-off, 45 C, normally closed](https://www.ebay.co.uk/itm/164312839219) | 1 | 6.49 | 51.92 | Marketplace price; pack size not confirmed |
 | [1 A PICO II fuse](https://uk.farnell.com/littelfuse/0251001-mat1l/fuse-quick-blow-1a/dp/9921974) | 3 | 2.85 | 9.49 | Breaks 50 A AC, 300 A DC |
-| [Adafruit SHT41](https://thepihut.com/products/adafruit-sensirion-sht41-temperature-humidity-sensor-stemma-qt-qwiic) | 1 | 5.90 | 47.20 |  |
 | [JST PH lead](https://thepihut.com/products/jst-ph-2-pin-cable-female-connector-150mm) | 2 | 1.60 | 7.20 | Old price. Check it is 22 AWG |
-| [2-pin GH1.25 leads, pack of 5](https://www.amazon.co.uk/10pcs-GH1-25mm-Double-Header-Connector/dp/B0GZWH73RH) | 1 pack | 10.38 | 20.76 | "Same direction", 150 mm. Check pin 1 to pin 1 |
-| [12-way SH1.0 lead, double head](https://www.ebay.co.uk/itm/355664917543) | 1 | 2.07 | 15.76 | Length and direction not confirmed |
-| [4-way SH1.0 lead, 100 mm](https://thepihut.com/collections/qwiic-stemma-qt-cables) | 1 | 1.00 | 8.00 |  |
 | [12 x 12 mm battery contacts, 15 sets](https://www.ebay.co.uk/itm/186656234625) | 1 pack | 4.58 | 4.58 | Solder tag not confirmed |
-| [Prusament PETG V0, 1 kg](https://www.3djake.uk/prusa/prusament-petg-v0-natural-nfc) | 1 spool | 54.00 | 54.00 | One spool may do all eight; not worked out |
+| [Prusament PETG V0, 1 kg](https://www.3djake.uk/prusa/prusament-petg-v0-natural-nfc) | 1 spool | 54.00 | 54.00 | One spool should do all eight |
 
 ## Valve head
 
@@ -51,7 +48,7 @@ order. Tools are not included. A Nordic PPK2 for the sleep-current test is about
 | [Heat-set insert kit, M2 to M6](https://www.amazon.co.uk/heat-set-threaded-inserts/s?k=heat+set+threaded+inserts) | 1 kit | 11.98 | 11.98 | Check the M5 is 5.8 mm long |
 | Screws, steel ball and nuts |  | 8.00-12.00 | 16.00-24.00 | My estimate |
 | Silicone wire, heat pad, tapes, heat-shrink, wall fixings |  | 12.00-20.00 | 16.00-28.00 | My estimate. Less if you have some |
-| Delivery from about eight shops |  | 25.00-40.00 | 30.00-50.00 | My estimate |
+| Delivery from about seven shops |  | 25.00-40.00 | 30.00-50.00 | My estimate |
 
 ## Radio and motor tests
 
@@ -71,24 +68,32 @@ second RJ45 breakout, about 3.50.
 - **Cell:** the cheaper Ampsplus 21700 (8.39 at Ecolux) is described as protected in a 2020
   test, but Ampsplus's own page now lists no protection circuit. Do not use it unless the
   seller confirms that it has one.
-- **Cell length:** the EVE cell is about 76 mm and the box is drawn for 75 mm. Measure it and
-  set the length in the back tray, which allows up to 77 mm.
+- **Cell length:** the box is drawn for a 76 mm cell. Measure yours and set the length in the
+  back tray, which allows up to 77 mm.
 - **Motor:** DFRobot rates the FIT0486 at 2.0 kg.cm, with a limit of 2.8, at 6 V. That is under
   the 3 kg.cm stall target, and it will give less from a 3.7 V cell. The design push needs about
   0.8 kg.cm. The Adafruit 4641 (12.00) is rated at only 1.15. Buy one motor and test it, and
   check its size and that its encoder runs from 3.3 V, before buying eight.
-- **Leads:** check every lead to the screen board with a meter. Pin 1 must meet pin 1.
+
+## Ways to spend less
+
+- **Pipe sensor:** leave it out, or buy bare DS18B20 chips and make the leads. Saves about
+  4-7 a radiator.
+- **Circuit board:** much of the cost is fixed fees and delivery, so order all of them at once,
+  after one has been tested. Testing first adds a second order, about 80-94.
+- **Heat cut-off:** 6.49 is for one from a marketplace. Look for a pack.
+- **V0 filament:** eight boxes use about 650 g of the 1 kg spool.
 
 ## How the board was estimated
 
 | USD | 2 assembled | 5 assembled | 10 assembled |
 |---|---|---|---|
-| Parts, at JLCPCB's prices | 9.83 | 24.57 | 44.62 |
+| Parts, at JLCPCB's prices | 26.23 | 50.77 | 86.93 |
 | Setup and stencil | 9.71 | 9.71 | 9.71 |
-| Ten extended part types at 3.07 | 30.70 | 30.70 | 30.70 |
+| Twelve extended part types at 3.07 | 36.84 | 36.84 | 36.84 |
 | Hand soldering | 3.58 | 3.58 | 3.58 |
 | Bare boards (five, five, ten) | 4 | 4 | about 8 |
-| **Before delivery and VAT** | **58** | **73** | **97** |
+| **Before delivery and VAT** | **80** | **105** | **145** |
 
 Delivery is taken as 5-20 USD, then 20% VAT. The fees come from
 [third-party](https://github.com/johnf/esphome-beehive/issues/62) reports, so JLCPCB's own

@@ -4,15 +4,15 @@
 
 | # | Requirement | How it is met |
 |---|---|---|
-| R1 | Report battery level | Battery voltage measured by the screen board, giving an approximate percentage |
+| R1 | Report battery level | Battery voltage measured by the radio chip, giving an approximate percentage |
 | R2 | Report valve position, 0-100% | Motor shaft encoder, scaled between the calibrated ends |
 | R3 | Set valve position, 0-100% | Home Assistant `valve` entity with position, plus a `number` |
 | R4 | Calibrate both ends | Automatic, from motor current; manual override available |
 | R5 | Connect to Home Assistant | ESPHome |
-| R6 | Stop batteries being a chore | A large rechargeable cell in the wall box, which lifts off to charge over USB-C about once a year |
-| R7 | Hand-solderable or made by JLCPCB | Small parts fitted by JLCPCB; the rest plugs in |
+| R6 | Stop batteries being a chore | A large rechargeable cell in the wall box, which lifts off to charge over USB-C about once a year or less |
+| R7 | Hand-solderable or made by JLCPCB | Every part on the board fitted by JLCPCB; the cell and probe plug in |
 | R8 | Respond quickly | Commands act within a few seconds, on battery |
-| R9 | Local control | Round touch screen on the wall box |
+| R9 | Local control | + and − buttons and two lights on the wall box |
 
 Position is defined as **0% = valve shut, 100% = fully open**.
 
@@ -23,7 +23,7 @@ Position is defined as **0% = valve shut, 100% = fully open**.
 +------------------+   flat white Cat6 lead   +--------------------------------+
 | motor + encoder  |==========================| ESP32-C6     motor driver      |
 | lead screw       |   (8 wires, RJ45)        | 1 x 21700    USB-C charging    |
-| pipe temp sensor |                          | temp/humidity  touch screen    |
+| pipe temp sensor |                          | temp/humidity  2 buttons       |
 +------------------+                          +--------------------------------+
                                                    | Thread
                                               border router
@@ -169,32 +169,35 @@ would insulate one inside the head.
 The [3D model](https://claude.ai/artifact/DZ1JzVL4qfaxabC4Fq4RTd) is private to
 its owner. Nothing has been made from it yet.
 
-| Outside | Front and screen removed |
+| Outside | Front removed |
 |---|---|
-| ![Wide white box with a round screen low on the front](images/wall-box-model.png) | ![Back tray with one cell, its fuse and heat cut-off, circuit board, cable socket and sensor corner](images/wall-box-inside.png) |
+| ![Wide white box with a plus and a minus button on the front](images/wall-box-model.png) | ![Back tray with the cell above one long circuit board](images/wall-box-inside.png) |
 
-- **Size:** 108 mm wide, 87 mm high and about 28 mm deep.
-- **Cell:** one protected 21700 with a raised button, about 75 mm long.
+- **Size:** 108 mm wide, 73.5 mm high and about 31 mm deep.
+- **Cell:** one protected 21700 with a raised button, about 76 mm long.
 - **Charging:** no radiator has a socket nearby, so the box lifts off a hidden
   wall plate and is charged elsewhere. The valve stays where it is meanwhile.
-  The screen board charges at 0.5 A, so a full charge takes about 10 to 12
-  hours. Stay nearby: use a few daytime sessions, or a separate charger.
-- **Room sensor:** in its own vented corner at the bottom, walled off from the
-  warm electronics. It takes Adafruit's 25.5 x 17.7 mm board.
-- **Circuit board:** [our own, 60 x 47.5 mm](../hardware/wall-box/README.md),
-  held by four screws.
-- **Printed parts:** five. The shell, back, ring and clamp are flame-retardant
-  (V-0) PETG. The wall plate is plain PETG.
+  The charger gives about 0.74 A, so a full charge takes about 7 to 8 hours.
+  Stay nearby: use a few daytime sessions, or a separate charger.
+- **Buttons:** + and − change the target temperature. The red and white lights
+  sit between them. Everything else is shown in Home Assistant.
+- **Room sensor:** on a corner of the circuit board that slots partly cut off, in
+  its own vented corner of the box. It reads too warm while charging, and for
+  about an hour after.
+- **Circuit board:** [one board, 86 x 34 mm](../hardware/wall-box/README.md), with
+  every part fitted by the maker.
+- **Printed parts:** five. The shell and back are flame-retardant (V-0) PETG. The
+  wall plate and the two buttons are plain PETG.
 - **Reversed cell:** a recess round the plus contact is meant to keep a reversed
   cell from connecting. It only works if the button stands out more than about
   1.2 mm. The circuit board has a second guard, which does not help while USB is
   plugged in.
 - **Cable clip:** the plug's clip faces the wall. A notch in the box's bottom edge
   should let a fingertip reach it. Try this on a print.
-- **Strength:** for a 100 N tug on the cable, the estimated safety factors are 2.0
-  for the wall plate, 2.1 for the back and 2.4 for the ledge under the circuit
-  board, against a target of 2. A poor print could break at about 70 N. Drops,
-  heat and wear on the catches were not tested.
+- **Strength:** for a 100 N tug on the cable, the estimated safety factors are 2.3
+  for the wall plate, 2.1 for the back and 2.1 for the ledge under the circuit
+  board, against a target of 2. A poor print could break at about 70 N. A 350 N
+  yank would break the back. Drops, heat and wear on the catches were not tested.
 
 ### Battery protection
 
@@ -204,8 +207,8 @@ deal with them. None has been built or tested.
 | Fault | Now |
 |---|---|
 | Circuit not drawn | Drawn as a [schematic](../hardware/wall-box/wall-box-schematic.pdf) and a circuit board |
-| Fuses too large | One-time 1 A fuse at the cell and another in the screen board's supply |
-| Nothing cut off a hot cell | 45 C cut-off pressed against the cell, in line for charging and use |
+| Fuses too large | One-time 1 A fuse at the cell |
+| Nothing cut off a hot cell | A probe on the cell that pauses charging at about 47 C, and a 45 C cut-off in line for charging and use |
 | Leads could be crushed | More room, and fences round the nearest screw posts |
 | Plain PETG burns | V-0 PETG for the case |
 | Tripped resettable fuse stays hot | One-time fuses, which do not |
@@ -229,28 +232,15 @@ A second check, on the one-cell version, left these open:
 
 ### Wiring
 
-The Waveshare ESP32-C6-Touch-LCD-1.28 schematic gives its 12-way SH1.0 socket these
-signals:
+The pin list, charger settings and current limits are in the
+[board's own notes](../hardware/wall-box/README.md). In outline:
 
-| Pin | Signal | Goes to |
-|---|---|---|
-| 1, 2 | GND, 3V3 | Ground; supply for the room sensor and current chip |
-| 3, 4 | RESET, BOOT | Nothing |
-| 5, 6 | IO1, IO2 | Motor driver AIN1, AIN2 |
-| 7 | IO3 | Encoder A (cable 3), through 1 kohm |
-| 8 | IO6 | Pipe sensor (cable 7), with 4.7 kohm to cable 5 |
-| 9 | RXD (IO17) | Encoder B (cable 4), through 1 kohm |
-| 10 | TXD (IO16) | Driver SLP, and the switch for the head's 3.3 V (cable 5) |
-| 11, 12 | I2C SCL, SDA | Room sensor and INA219 current chip |
-
-- The motor runs from the fused cell through 0.1 ohm, never from the 3.3 V supply.
-- TXD goes high to wake the motor driver and to switch on 3.3 V for the head, which
-  has its own 0.1 A resettable fuse.
-- The motion chip's INT2 shares IO6, so firmware must leave it off. Log over USB,
-  because TXD is in use.
-- The battery plug is GH1.25 on the schematic but MX1.25 in shop listings. Try one
-  against the socket before buying several.
-- Both leads to the screen board must join pin 1 to pin 1.
+- The cell feeds the charger chip through the 1 A fuse and the heat cut-off. The
+  charger supplies the 3.3 V regulator and the motor driver, from USB when it is
+  plugged in and from the cell when it isn't.
+- The motor driver limits the motor's current in hardware, starting at 0.2 A.
+- One pin wakes the motor driver and switches on 3.3 V for the head, which has its
+  own 0.1 A resettable fuse.
 
 ## Calibration
 
@@ -289,14 +279,13 @@ No radiator has a convenient socket, so the battery is the main supply and
 USB-C is only for charging. The wall box has room for a bigger cell than a TRV
 head does, which is the main way this design makes batteries less annoying.
 
-Estimated days per charge, from `tools/sizing.py`. This includes the motor and
-ten short looks at the screen each day. The currents are assumptions until bench
+Estimated days per charge, from `tools/sizing.py`. This includes the motor. The currents are assumptions until bench
 test 1 replaces them.
 
 | Radio | 1 x 18650 | 1 x 21700 (chosen) | 2 x 21700 |
 |---|---|---|---|
-| Thread, sleepy (250 to 60 uA) | 200-310 | **300-450** | 490-660 |
-| Wi-Fi, waking every 15 min | 140 | 220 | 380 |
+| Thread, sleepy (250 to 60 uA) | 250-450 | **370-610** | 570-820 |
+| Wi-Fi, waking every 15 min | 170 | 250 | 420 |
 | Wi-Fi, always on | 4 | 6 | 12 |
 
 - The encoder and pipe sensor are switched off between moves.
@@ -329,21 +318,6 @@ Things to know about Thread:
   on a USB charger does this.
 - **Updates:** over-the-air updates need polling turned off first. The firmware
   has a "Maintenance mode" switch for this.
-
-## Wall box screen
-
-A round touch screen shows room and target temperature as a dial, with valve
-position and battery. The backlight stays off until the screen is touched.
-
-| Waveshare board | Shape | Notes |
-|---|---|---|
-| ESP32-C6-Touch-LCD-1.28 | Round, 240x240 | **Preferred.** ESPHome supports its touch chip (CST816S), and it has a battery connector and charger |
-| ESP32-C6-Touch-AMOLED-1.43 | Round, 466x466 | Sharper, but more pixels for the C6 to draw |
-| ESP32-C6-Touch-LCD-1.47 | Rectangular | Already used here, but its touch chip needs a third-party component |
-
-Check before committing to the 1.28 board: its sleep current is not published,
-and extra chips on it may draw too much. Its battery-sensing resistors alone take
-about 14 uA. A later PCB could instead carry the bare 1.28 inch display module.
 
 ## Extra features
 

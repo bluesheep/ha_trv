@@ -28,29 +28,21 @@ Buy for one radiator only. [Costs](costs.md) has prices, shops and totals. "Any"
 | RJ45 breakout board | 2 | One for each end |
 | Flat white Cat6 lead, 2 m | 1 | |
 
-## Screen
-
-| Item | Qty | Notes |
-|---|---|---|
-| [Waveshare ESP32-C6-Touch-LCD-1.28](https://www.waveshare.com/esp32-c6-touch-lcd-1.28.htm) | 1 | 20-25 USD. Can wait until the radio test passes |
-
 ## Wall box
 
 The full list, including screws, inserts and wire, is in the 3D model's Build it
-tab. Buy the screen board first and measure its thickness.
+tab.
 
 | Item | Qty | Notes |
 |---|---|---|
-| Protected 21700 cell, raised button, about 75 mm | 1 | The radio test cell will do. The button must stand out more than 1.2 mm |
+| Protected 21700 cell, raised button, about 76 mm | 1 | The radio test cell will do. The button must stand out more than 1.2 mm |
 | Wall box circuit board, assembled | 1 | [Order files and steps](../hardware/wall-box/README.md). Have it checked first |
 | KSD9700 thermal cut-off, 45 C, normally closed | 1 | No more than 8 mm wide and 4 mm thick. Also sold normally open, which won't work |
 | 1 A fast axial wire fuse | 3 | One in use, two spare. Must break at least 50 A |
-| Adafruit SHT41 or SHT45 breakout, STEMMA QT | 1 | The sensor corner is drawn round this one. Turn off its power light |
+| 10 k thin-film thermistor, B3950, no more than 1 mm thick | 1 | Taped to the cell. The board does not charge without it |
+| JST XH 2-pin plug with leads | 1 | For the thermistor, either way round |
 | JST PH 2-pin plug with 150 mm leads, 22 AWG | 2 | One for the cell, one for testing. Colours vary, so go by the + on the board |
-| 2-pin GH1.25 lead, plugs both ends, 100 mm | 1 | Pin 1 to pin 1. Try it in the screen board before buying more |
-| 12-way SH1.0 lead, plugs both ends, 100 mm | 1 | Pin 1 to pin 1. Many are sold reversed |
-| 4-way SH1.0 lead (Qwiic or STEMMA QT), 100 mm | 1 | Room sensor |
-| V-0 PETG filament | 1 spool | Such as Prusament PETG V0 |
+| V-0 PETG filament | About 80 g | Such as Prusament PETG V0 |
 
 ## Tools
 

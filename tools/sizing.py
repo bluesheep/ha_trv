@@ -37,7 +37,6 @@ WIFI_WAKE_S, WIFI_WAKE_MA = 4.0, 100.0   # ASSUMED boot + join + API + sleep
 SLEEP_UA = 20.0                          # ASSUMED whole board, deep sleep
 THREAD_AVG_UA = (60.0, 250.0)            # ASSUMED range, sleepy end device
 WIFI_ALWAYS_ON_MA = 30.0                 # ASSUMED, modem power save
-SCREEN_MA, SCREEN_S_PER_DAY = 60.0, 150.0  # ASSUMED ten 15-second looks a day
 
 # --- What a stalled motor could do -------------------------------------------
 STALL_KGCM_AT_6V = 3.0                   # minimum to look for when buying
@@ -75,17 +74,14 @@ def main():
     print(f"\nEnergy per full stroke ~{stroke_j:.1f} J; "
           f"{STROKES_PER_DAY:.0f} strokes/day = {motor_mah:.1f} mAh/day")
 
-    screen_mah = SCREEN_MA * SCREEN_S_PER_DAY / 3600
-    print(f"Touch screen, off unless touched: {screen_mah:.1f} mAh/day")
-
     sleep = SLEEP_UA * 24 / 1e3
-    base = motor_mah + screen_mah
+    base = motor_mah
     loads = [(f"Thread sleepy, {ua:.0f} uA", ua * 24 / 1e3 + base) for ua in THREAD_AVG_UA]
     loads += [(f"Wi-Fi, wake every {m} min",
                1440 / m * WIFI_WAKE_S * WIFI_WAKE_MA / 3600 + sleep + base)
               for m in (15, 5)]
     loads.append(("Wi-Fi always on", WIFI_ALWAYS_ON_MA * 24 + base))
-    print("\nBattery life in days, motor and screen included")
+    print("\nBattery life in days, motor included")
     print(f"  {'':26}" + "".join(f"{name:>12}" for name, _ in PACKS))
     for name, load in loads:
         print(f"  {name:26}" + "".join(f"{life_days(mah, load):12.0f}" for _, mah in PACKS))

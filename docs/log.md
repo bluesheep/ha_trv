@@ -45,6 +45,10 @@ Later in the same session:
   Aqara W600 42-50. One board without the touch screen might bring it to 65-70.
 - Looked again at a NEMA 17 stepper with a TMC2209, and kept the N20 motor.
 
-**Next:** have the board and wiring checked. Buy one screen board, measure its thickness and
-sleep current. Print the head's collar and try it on an adapter, measure two
+- Dropped the touch screen. The radio, charger, room sensor and motor driver are now on
+  [one board](../hardware/wall-box/README.md), and the box is 13.5 mm shorter with two
+  buttons. The board passes KiCad's checks but has not been made or tested.
+- [Priced it again](costs.md): about 80-89 GBP a radiator, not the 65-70 hoped for.
+
+**Next:** have the board and wiring checked. Print the head's collar and try it on an adapter, measure two
 valves, and open the dead Tuya head.
