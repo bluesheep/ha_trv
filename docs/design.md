@@ -54,6 +54,27 @@ injector could damage the electronics.
 
 ## Valve head
 
+### The valves it has to fit
+
+Every radiator has this arrangement (photographed 2026-12-24):
+
+| Existing head fitted | Head off, side | Head off, front |
+|---|---|---|
+| ![Tuya head screwed onto a clamp-on adapter](images/valve-with-tuya-head.jpg) | ![Side view of the adapter's thread, brass gland and thin pin](images/valve-adapter-side.jpg) | ![Front view of the adapter, preset ring, gland and pin](images/valve-adapter-front.jpg) |
+
+Sizes scaled from the side photo, taking the thread as 30 mm. Perspective makes
+them rough, so measure before printing anything that has to fit:
+
+| Feature | Estimate |
+|---|---|
+| Pin diameter | 2.1 mm |
+| Pin, released, beyond the brass gland | 5.6 mm |
+| Pin tip, released, beyond the front of the thread | 13 mm |
+| Length of thread | 9 mm |
+| Preset ring diameter | 18 mm |
+
+### Targets
+
 Commercial actuators give useful targets:
 
 - [Siemens SSA911](https://sid.siemens.com/r/A6V14128236/27143496459___en-US_30568181515)
