@@ -37,6 +37,9 @@ Later in the same session:
   board. It is 20 mm shorter.
 - Designed the [wall box board](../hardware/wall-box/README.md) for JLCPCB to
   assemble. It passes KiCad's checks but has not been made or tested.
+- A second safety check found a build step that had you solder beside a fitted
+  cell. The step now has you take the cell out first. The cut-off temperature is
+  still to be decided.
 
 **Next:** have the board and wiring checked. Buy one screen board, measure its thickness and
 sleep current. Print the head's collar and try it on an adapter, measure two

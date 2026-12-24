@@ -214,6 +214,17 @@ The cut-off only senses heat where it touches the cell, and V-0 plastic will not
 contain a burning cell. **Someone who knows lithium cells should check the wiring
 before one goes in.**
 
+A second check, on the one-cell version, left these open:
+
+- **Charging a hot cell:** most lithium cells should not be charged above about
+  45 C, but the cut-off opens at about 60 C, give or take 5 C. A 45 C cut-off of
+  the same size would stop charging sooner. Not decided.
+- **Motor run time:** no hardware limits it, so the firmware must stop the motor
+  after a set time.
+- **Network sockets:** the lead fits real network equipment. The labels are the
+  only guard.
+- **Long charges:** use a separate bay charger where possible.
+
 ### Wiring
 
 The Waveshare ESP32-C6-Touch-LCD-1.28 schematic gives its 12-way SH1.0 socket these
