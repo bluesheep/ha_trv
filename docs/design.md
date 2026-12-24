@@ -217,7 +217,7 @@ The cut-off only senses heat where it touches the cell, and V-0 plastic will not
 contain a burning cell. **Someone who knows lithium cells should check the wiring
 before one goes in.**
 
-A second check, on the one-cell version, left these open:
+A second check, on the earlier one-cell version, left these open:
 
 - **Tripped cut-off:** the cut-off was changed from 60 C to 45 C, because most
   lithium cells should not be charged above about 45 C. One KSD9700 datasheet
@@ -229,6 +229,16 @@ A second check, on the one-cell version, left these open:
 - **Network sockets:** the lead fits real network equipment. The labels are the
   only guard.
 - **Long charges:** use a separate bay charger where possible.
+
+A third check, on the one-board version, found no fault that a good shop-bought one
+would not have. It read the circuit and build steps, not the copper layout. It can
+miss things, and it raised three points:
+
+- **Fuse loading:** charging runs at 0.74-0.81 A, above the usual 75% for a 1 A fast
+  fuse, so the fuse may blow with nothing wrong. Never bridge it. Ask whoever checks
+  the circuit whether 1.5 A would suit better.
+- **Probe:** tape it to the cell again whenever the cell is taken out or replaced.
+- **Motor run time:** still depends on firmware that has not been written.
 
 ### Wiring
 
