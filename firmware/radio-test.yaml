@@ -1,0 +1,90 @@
+# Bench test 1: is a sleepy Thread device quick enough and frugal enough?
+# Board: DFRobot FireBeetle 2 ESP32-C6. No motor or display attached.
+#
+# secrets.yaml needs `thread_tlv`: Home Assistant > Settings > Devices &
+# services > Thread > Configure > active dataset TLV. It also needs
+# `trv_api_key`, a base64 32-byte key (openssl rand -base64 32).
+# Never commit either.
+
+substitutions:
+  name: trv-radio-test
+  poll_period: 2s
+
+esphome:
+  name: ${name}
+  friendly_name: TRV radio test
+
+esp32:
+  variant: esp32c6
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+
+api:
+  encryption:
+    key: !secret trv_api_key
+  keepalive: 5min  # fewer wake-ups than the default
+
+ota:
+  - platform: esphome
+
+openthread:
+  device_type: MTD
+  tlv: !secret thread_tlv
+  poll_period: ${poll_period}
+
+power_management:
+  - platform: esp32_power_management
+    enable_light_sleep: true
+
+switch:
+  # Updates need polling off, so turn this on before one and off afterwards.
+  - platform: template
+    name: Maintenance mode
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+    turn_on_action:
+      - openthread.set_poll_period: 0s
+    turn_off_action:
+      - openthread.set_poll_period: ${poll_period}
+
+number:
+  # Stands in for the valve position. The device sends the value back as a
+  # separate sensor, so history shows the full round-trip time.
+  - platform: template
+    name: Position command
+    id: position_command
+    optimistic: true
+    min_value: 0
+    max_value: 100
+    step: 1
+    unit_of_measurement: "%"
+    set_action:
+      - sensor.template.publish:
+          id: position_echo
+          state: !lambda return x;
+
+sensor:
+  - platform: template
+    name: Position echo
+    id: position_echo
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: never
+
+  # The board halves the battery voltage onto GPIO0. Check against a meter.
+  - platform: adc
+    pin: GPIO0
+    name: Battery voltage
+    attenuation: 12db
+    update_interval: 10min
+    filters:
+      - multiply: 2.0
+
+  - platform: uptime
+    name: Uptime
+    update_interval: 10min
+    entity_category: diagnostic

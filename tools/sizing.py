@@ -29,13 +29,18 @@ MOTORS = [
 # --- Energy ------------------------------------------------------------------
 GEARMOTOR_EFF = 0.25     # ASSUMED small brushed gearmotor, electrical to shaft
 STROKES_PER_DAY = 6.0    # ASSUMED full-stroke equivalents
-CELL_MAH, CELL_V, USABLE = 3000.0, 3.7, 0.85
-SELF_DISCHARGE_MAH_DAY = 3000 * 0.02 / 30
+CELL_V, USABLE = 3.7, 0.85
+SELF_DISCHARGE_PER_MONTH = 0.02          # ASSUMED
+PACKS = [("1 x 18650", 3000.0), ("1 x 21700", 5000.0), ("2 x 21700", 10000.0)]
 
 WIFI_WAKE_S, WIFI_WAKE_MA = 4.0, 100.0   # ASSUMED boot + join + API + sleep
 SLEEP_UA = 20.0                          # ASSUMED whole board, deep sleep
 THREAD_AVG_UA = (60.0, 250.0)            # ASSUMED range, sleepy end device
 WIFI_ALWAYS_ON_MA = 30.0                 # ASSUMED, modem power save
+SCREEN_MA, SCREEN_S_PER_DAY = 60.0, 150.0  # ASSUMED ten 15-second looks a day
+
+# --- What a stalled motor could do -------------------------------------------
+STALL_KGCM_AT_6V = 3.0                   # minimum to look for when buying
 
 
 def screw_torque(force, lead, d2, half_angle):
@@ -45,8 +50,8 @@ def screw_torque(force, lead, d2, half_angle):
     return torque, pi * mu * d2 > lead
 
 
-def life_days(radio_mah_day, motor_mah_day):
-    return CELL_MAH * USABLE / (radio_mah_day + motor_mah_day + SELF_DISCHARGE_MAH_DAY)
+def life_days(pack_mah, load_mah_day):
+    return pack_mah * USABLE / (load_mah_day + pack_mah * SELF_DISCHARGE_PER_MONTH / 30)
 
 
 def main():
@@ -70,15 +75,26 @@ def main():
     print(f"\nEnergy per full stroke ~{stroke_j:.1f} J; "
           f"{STROKES_PER_DAY:.0f} strokes/day = {motor_mah:.1f} mAh/day")
 
-    print(f"\nLife of one {CELL_MAH:.0f} mAh 18650")
+    screen_mah = SCREEN_MA * SCREEN_S_PER_DAY / 3600
+    print(f"Touch screen, off unless touched: {screen_mah:.1f} mAh/day")
+
     sleep = SLEEP_UA * 24 / 1e3
-    for minutes in (5, 15):
-        radio = 1440 / minutes * WIFI_WAKE_S * WIFI_WAKE_MA / 3600 + sleep
-        print(f"  Wi-Fi, wake every {minutes:2} min     {life_days(radio, motor_mah):5.0f} days")
-    for ua in THREAD_AVG_UA:
-        print(f"  Thread sleepy, {ua:3.0f} uA avg   {life_days(ua*24/1e3, motor_mah):5.0f} days")
-    hours = life_days(WIFI_ALWAYS_ON_MA * 24, motor_mah) * 24
-    print(f"  Wi-Fi always on (USB lost)  {hours:5.0f} hours")
+    base = motor_mah + screen_mah
+    loads = [(f"Thread sleepy, {ua:.0f} uA", ua * 24 / 1e3 + base) for ua in THREAD_AVG_UA]
+    loads += [(f"Wi-Fi, wake every {m} min",
+               1440 / m * WIFI_WAKE_S * WIFI_WAKE_MA / 3600 + sleep + base)
+              for m in (15, 5)]
+    loads.append(("Wi-Fi always on", WIFI_ALWAYS_ON_MA * 24 + base))
+    print("\nBattery life in days, motor and screen included")
+    print(f"  {'':26}" + "".join(f"{name:>12}" for name, _ in PACKS))
+    for name, load in loads:
+        print(f"  {name:26}" + "".join(f"{life_days(mah, load):12.0f}" for _, mah in PACKS))
+
+    print(f"\nPush at motor stall ({STALL_KGCM_AT_6V:.0f} kg.cm at 6 V motor)")
+    for volts in (6.0, 3.7):
+        stall = STALL_KGCM_AT_6V * 0.0981 * volts / 6.0
+        print(f"  {volts} V: {stall*1e3:4.0f} mN.m, x{stall/torque:.1f} of design torque, "
+              f"{DESIGN_FORCE_N*stall/torque:4.0f} N")
 
 
 if __name__ == "__main__":

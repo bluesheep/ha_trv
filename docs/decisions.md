@@ -6,13 +6,16 @@
 |---|---|---|---|
 | D1 | Separate valve head and wall box | Agreed | Original idea; keeps battery, radio and sensor away from heat |
 | D2 | ESPHome firmware | Agreed | Already used for the motorised blinds |
-| D3 | One board that runs from USB-C or an 18650 | Proposed | The same design suits radiators with and without a nearby socket |
+| D3 | Battery first: two 21700 cells, charged over USB-C | Proposed | No radiator has a convenient socket; aims for more than a year per charge |
 | D4 | N20 geared DC motor with encoder | Proposed | Compact, enough torque, real position feedback, usable current signal |
 | D5 | M5x0.8 self-locking screw | Proposed | Holds position unpowered |
-| D6 | ESP32-C6 | Proposed | Wi-Fi now, Thread later, same board |
+| D6 | ESP32-C6 with Thread | Agreed in principle | Responsive on battery. Depends on bench test 1 |
 | D7 | Flat Cat6 lead between head and box | Proposed | Eight wires, unobtrusive, any length off the shelf |
 | D8 | Control loop runs in the wall box | Proposed | Heating survives a Home Assistant or network failure |
 | D9 | DRV8214 motor driver on the PCB | Proposed | Senses current and stall, and counts motor turns. If that proves accurate, the encoder can go |
+| D10 | M30x1.5 valve connection | Agreed | Standard UK valves; matches the existing heads |
+| D11 | Round touch screen on the wall box | Agreed in principle | Local control. Must stay off until touched |
+| D12 | ZBT-2 as the Thread border router | Proposed | Separate from the working Zigbee network |
 
 ## Rejected
 
@@ -21,14 +24,21 @@
 | 28BYJ-48 stepper, direct drive | About 0.4x the torque needed. A 5:1 gear gives 1.5x, but adds bulk, and lost steps go unnoticed |
 | NEMA 17 + TMC2209, as in the blinds | Too large and heavy to hang on a valve |
 | Tr8x8 lead screw | Back-drives, so the motor would need constant holding current |
+| Zigbee | ESPHome cannot present a thermostat or valve over it |
+| Wi-Fi | On battery it is either slow to respond or flat within days |
 | Battery in the head | Heat, bulk, and the same awkward recharging as today |
 
 ## Open questions
 
 | # | Question | Affects |
 |---|---|---|
-| Q1 | Which radiators can have a USB supply nearby? | D3, wake interval, whether Thread matters |
-| Q2 | What make and thread are the valve bodies? | Head design, adapters |
-| Q3 | Which parts are already in stock? | Prototype parts list |
-| Q4 | Is there a Thread border router Home Assistant can use? | Thread option |
-| Q5 | Should the wall box have a display or dial, or just a button? | Enclosure, battery life |
+| Q1 | What does a sleepy Thread device really draw? | Battery size, whether D6 stands |
+| Q2 | Does any valve use an adapter, and of what type? | Head clearance |
+| Q3 | Does the Waveshare 1.28 board sleep at a low enough current? | Ready-made board or bare display |
+| Q4 | Can the dead Tuya head supply an M30 nut and gears? | First rig |
+
+## Answered
+
+- **Sockets:** none convenient at any radiator (2026-12-24).
+- **Valves:** standard UK (2026-12-24).
+- **Parts:** some ESP32 boards in stock, no motor encoders; happy to buy.

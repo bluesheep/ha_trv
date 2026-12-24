@@ -1,20 +1,36 @@
 # Bench tests
 
-Tests 1 to 3 need no new parts. Do them before any CAD.
+Parts are in [shopping-list.md](shopping-list.md). Tests 1 and 2 are
+independent, so do them in either order.
+
+## 1. Thread radio
+
+This is the biggest unknown, so prove it before spending on the rest. Flash
+[radio-test.yaml](../firmware/radio-test.yaml), run it from a cell for a week,
+and place it where the furthest wall box would go.
+
+| Check | Pass |
+|---|---|
+| Time from setting the position to seeing it echoed | 3 s or less, nearly always |
+| Average current, or battery drop over the week | 250 uA or less |
+| Goes unavailable in Home Assistant | Never, over the week |
+| Over-the-air update using Maintenance mode | Works |
+
+A 250 uA draw takes about 42 mAh a week, too little to read from battery
+voltage on a full cell. Use a current meter that handles microamps.
+
+## 2. Survey and measure the valves
 
 **Take off only the TRV head. Never unscrew the valve body or the pin's gland
 nut: the system is under pressure and the water may be hot.** Without a head,
 the valve springs fully open.
 
-## 1. Survey the radiators
+| Radiator | Valve make/model | Adapter fitted? | Head to wall box cable run (m) |
+|---|---|---|---|
+| | | | |
 
-| Radiator | Valve make/model | Thread | Socket within 2 m? | Wi-Fi at box position (dBm) |
-|---|---|---|---|---|
-| | | | | |
-
-## 2. Measure the valve pin
-
-Use calipers, and measure at least two valves (all of them if makes differ).
+Then measure the pin with calipers on at least two valves, or on all of them if
+the makes differ.
 
 | Valve | Pin height, released (mm) | Pin height, shut (mm) | Travel (mm) | Force to shut (N) |
 |---|---|---|---|---|
@@ -30,9 +46,6 @@ Photograph the gear train, motor, screw and M30 nut. Note the motor voltage. It
 is a working example of this mechanism, and may supply parts for the first rig.
 
 ## 4. First powered rig
-
-Parts: ESP32 board, N20 motor with encoder, DRV8833 module, INA219 module,
-M5 screw and nut, printed frame.
 
 | Check | Pass |
 |---|---|

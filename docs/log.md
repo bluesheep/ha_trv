@@ -11,5 +11,13 @@
 - Several reference sites were blocked from the session, so figures marked as
   search excerpts still need checking at source.
 
-**Next:** answer Q1 to Q3 in [decisions.md](decisions.md), then do bench tests
-1 to 3.
+Later in the same session:
+
+- No radiator has a convenient socket, so the design is now battery first.
+- Chose Thread over Zigbee and Wi-Fi, and added a round touch screen.
+- Wrote `firmware/radio-test.yaml`. It passes ESPHome 2026.12.2 validation but
+  has **not been compiled**: the session could not reach Espressif's download
+  server. It has not run on hardware either.
+
+**Next:** order the radio test parts from [shopping-list.md](shopping-list.md),
+measure two valves, and open the dead Tuya head.

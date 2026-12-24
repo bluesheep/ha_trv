@@ -9,8 +9,10 @@
 | R3 | Set valve position, 0-100% | Home Assistant `valve` entity with position, plus a `number` |
 | R4 | Calibrate both ends | Automatic, from motor current; manual override available |
 | R5 | Connect to Home Assistant | ESPHome |
-| R6 | Stop batteries being a chore | USB-C power where possible; otherwise one 18650, recharged in place |
+| R6 | Stop batteries being a chore | Large rechargeable cells in the wall box, charged in place over USB-C about once a year |
 | R7 | Hand-solderable or made by JLCPCB | Modules for the prototype, assembled PCB for the rollout |
+| R8 | Respond quickly | Commands act within a few seconds, on battery |
+| R9 | Local control | Round touch screen on the wall box |
 
 Position is defined as **0% = valve shut, 100% = fully open**.
 
@@ -20,10 +22,12 @@ Position is defined as **0% = valve shut, 100% = fully open**.
  radiator valve                                wall box, away from the heat
 +------------------+   flat white Cat6 lead   +--------------------------------+
 | motor + encoder  |==========================| ESP32-C6     motor driver      |
-| lead screw       |   (8 wires, RJ45)        | 18650 cell   USB-C charging    |
-| pipe temp sensor |                          | temp/humidity  button + LED    |
+| lead screw       |   (8 wires, RJ45)        | 2 x 21700    USB-C charging    |
+| pipe temp sensor |                          | temp/humidity  touch screen    |
 +------------------+                          +--------------------------------+
-                                                   | Wi-Fi first, Thread later
+                                                   | Thread
+                                              border router
+                                                   |
                                               Home Assistant (ESPHome)
 ```
 
@@ -62,8 +66,15 @@ Those figures came from search excerpts, so check them against the datasheets.
 Design targets: **120 N** of push and **at least 7 mm** of travel, enough to
 cover the 9.0-14.5 mm range with room to fit the head unloaded.
 
-- **Motor:** N20 geared DC motor with a magnetic encoder. It needs about
-  160 mN.m for a 2x margin on an M5 screw.
+- **Valve connection:** M30x1.5, the usual UK thread and the one the existing
+  smart heads use. Any adapter already fitted stays on the valve.
+- **Motor:** 6 V N20 geared DC motor with a magnetic encoder, about 298:1. Look
+  for at least 3 kg.cm stall torque: listings for the "same" motor range from
+  about 1 to 10. That gives a 2.3x margin straight from the cell, with no boost
+  converter.
+- **Force limit:** that motor could push with roughly 280-450 N if it stalled,
+  enough to damage a valve or the head. The driver must limit current in
+  hardware, not only in firmware.
 - **Screw:** M5x0.8 or finer. It self-locks, so the valve holds position with
   the motor off. A Tr8x8 printer lead screw would be pushed back by the pin.
 - **Load path:** metal wherever possible (bought M30x1.5 nut, brass screw nut,
@@ -105,24 +116,68 @@ reported. A corrected scale can be added once pipe temperatures are logged.
 
 ## Power
 
-Estimates from `tools/sizing.py` for one 3000 mAh 18650. They rest on assumed
-currents, so treat them as rough until measured.
+No radiator has a convenient socket, so the battery is the main supply and
+USB-C is only for charging. The wall box has room for bigger cells than a TRV
+head does, which is the main way this design makes batteries less annoying.
 
-| Mode | Estimated life | Trade-off |
+Estimated days per charge, from `tools/sizing.py`. This includes the motor and
+ten short looks at the screen each day. The currents are assumptions until bench
+test 1 replaces them.
+
+| Radio | 1 x 18650 | 1 x 21700 | 2 x 21700 |
+|---|---|---|---|
+| Thread, sleepy (250 to 60 uA) | 200-310 | 300-450 | **490-660** |
+| Wi-Fi, waking every 15 min | 140 | 220 | 380 |
+| Wi-Fi, always on | 4 | 6 | 12 |
+
+- Two parallel cells must be the same model and at the same voltage when first
+  joined, and the pack needs a protection circuit.
+- The encoder and pipe sensor are switched off between moves.
+- Where a cable can be hidden, the wall box can sit nearer a socket and stay
+  plugged in. Use thicker 26 AWG cable for runs over about 3 m, because the
+  motor current drops too much voltage in thin flat leads.
+
+## Radio
+
+**Thread**, using ESPHome. The device sleeps and checks for messages every two
+seconds, so a command should act within about that time.
+
+| | Wi-Fi | Zigbee | Thread |
+|---|---|---|---|
+| Quick to respond on battery | No | Yes | Yes |
+| ESPHome entities | All | Sensors, numbers, switches and lights only | All |
+| Extra hardware | None | None, the network exists | Border router |
+
+Zigbee's limit is decisive: ESPHome 2026.12.2 cannot present a thermostat or
+valve over it. Over Thread, the same ESPHome features work as over Wi-Fi.
+
+Things to know about Thread:
+
+- **Border router:** none was found in Home Assistant. A Home Assistant Connect
+  ZBT-2 (about 38 GBP) dedicated to Thread is the recommended choice. ESPHome
+  can turn an ESP32-C6 into one, but that feature is new and heating should not
+  depend on it yet.
+- **Coverage:** battery devices do not relay for each other. Rooms far from the
+  border router need a mains-powered Thread device in between. A spare ESP32-C6
+  on a USB charger does this.
+- **Updates:** over-the-air updates need polling turned off first. The firmware
+  has a "Maintenance mode" switch for this.
+
+## Wall box screen
+
+A round touch screen shows room and target temperature as a dial, with valve
+position and battery. The backlight stays off until the screen is touched.
+
+| Waveshare board | Shape | Notes |
 |---|---|---|
-| USB-C connected | Unlimited; about 3 days if power fails | Needs a socket nearby |
-| Wi-Fi, waking every 15 min | 5-6 months | Commands wait for the next wake |
-| Wi-Fi, waking every 5 min | 2-3 months | Same, with a shorter wait |
-| Thread, sleepy device | 8-15 months | Needs a Thread border router |
+| ESP32-C6-Touch-LCD-1.28 | Round, 240x240 | **Preferred.** ESPHome supports its touch chip (CST816S), and it has a battery connector and charger |
+| ESP32-C6-Touch-AMOLED-1.43 | Round, 466x466 | Sharper, but more pixels for the C6 to draw |
+| ESP32-C6-Touch-LCD-1.47 | Rectangular | Already used here, but its touch chip needs a third-party component |
 
-The motor uses only about 2 mAh a day. The radio decides battery life.
-
-Thread in ESPHome is a later step. According to search excerpts of its
-[documentation](https://esphome.io/components/openthread/), over-the-air
-updates do not work while a poll period is set. A
-[forum report](https://community.home-assistant.io/t/esphome-thread-deep-sleep-unavailable-entities-weird-behavior/960959)
-describes entities going unavailable after deep sleep. The ESP32-C6 supports
-Wi-Fi and Thread, so switching later is a firmware change.
+Check before committing to the 1.28 board: its sleep current is not published,
+and extra chips on it may draw too much. It has about six spare pins, which is
+just enough. The final PCB could instead carry the bare 1.28 inch display
+module, which avoids both problems.
 
 ## Extra features
 
@@ -139,7 +194,8 @@ In order of value for effort:
 6. **Balancing assistant.** Compare warm-up times across radiators and suggest
    lockshield adjustments.
 7. **Self-charging from the radiator.** A thermoelectric generator on the pipe
-   tops up the cell. [ZHAW](https://www.zhaw.ch/en/engineering/institutes-centres/ines/energy-self-sufficient-systems/smart-radiator)
+   tops up the cell. With no sockets nearby, this is the only route to never
+   charging at all. [ZHAW](https://www.zhaw.ch/en/engineering/institutes-centres/ines/energy-self-sufficient-systems/smart-radiator)
    has demonstrated a self-powered valve, and Micropelt sold one. This is an
    experiment for after the basic version works; the board should have a spare
    charging input for it.
