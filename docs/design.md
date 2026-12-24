@@ -9,7 +9,7 @@
 | R3 | Set valve position, 0-100% | Home Assistant `valve` entity with position, plus a `number` |
 | R4 | Calibrate both ends | Automatic, from motor current; manual override available |
 | R5 | Connect to Home Assistant | ESPHome |
-| R6 | Stop batteries being a chore | Large rechargeable cells in the wall box, charged in place over USB-C about once a year |
+| R6 | Stop batteries being a chore | Large rechargeable cells in the wall box, which lifts off to charge over USB-C about once a year |
 | R7 | Hand-solderable or made by JLCPCB | Modules for the prototype, assembled PCB for the rollout |
 | R8 | Respond quickly | Commands act within a few seconds, on battery |
 | R9 | Local control | Round touch screen on the wall box |
@@ -163,6 +163,44 @@ Still missing before a head can be built:
 
 The pipe temperature sensor should clip to the copper pipe. The plastic adapter
 would insulate one inside the head.
+
+## Wall box
+
+The [3D model](https://claude.ai/artifact/DZ1JzVL4qfaxabC4Fq4RTd) is private to
+its owner. Nothing has been made from it yet.
+
+| Outside | Front and screen removed |
+|---|---|
+| ![Square white box with a round screen low on the front](images/wall-box-model.png) | ![Back tray with two cells, two fuses, circuit board, cable socket and sensor corner](images/wall-box-inside.png) |
+
+- **Size:** 98 mm wide, 102 mm high and 32 mm deep.
+- **Charging:** no radiator has a socket nearby, so the box lifts off a hidden
+  wall plate and is charged elsewhere. The valve stays where it is meanwhile.
+- **Room sensor:** in its own vented corner at the bottom, walled off from the
+  warm electronics.
+- **Printed parts:** five, about 117 g of PETG.
+- **Reversed cells:** a recess round each plus contact is meant to keep a
+  reversed cell from connecting. It only works if the cell's button stands out
+  more than about 1.2 mm.
+- **Screen board size:** a guess, 40 mm across and 6 mm deep. Only the ring and
+  its clamp depend on it.
+- **Strength:** for a 100 N tug on the cable, the wall plate is estimated at a
+  safety factor of 2.1 and the back at 2.8, against a target of 2. A poor print
+  could break sooner. Drops, heat and wear on the catches were not tested.
+
+**Don't fit cells yet.** A safety review found these faults, all still open:
+
+| Fault | Proposed change |
+|---|---|
+| The battery circuit is not drawn, and a bare RJ45 socket does not fit stripboard | One checked wiring diagram for named modules, and a breakout board for the socket |
+| The two 2 A fuses could let about 4 A flow without tripping, through a small plug that is often rated 1 A | About 1.1 A at each cell, plus a 1 A fuse in the screen board's lead, once currents are measured |
+| Charging current is unconfirmed and nothing cuts off a hot cell | Measure it, and add a cut-off at about 60 C against the cells |
+| Battery leads pass close to the shell's screw posts and could be crushed | Shorten the cell shelf by 4 mm at each end |
+| Plain PETG keeps burning once lit | Flame-retardant (V-0) PETG for the shell, back and clamp |
+| A tripped fuse can get hotter than PETG can stand | Hold it clear of the plastic |
+
+The review can miss things. Someone qualified should check the wiring and
+charging before any cells go in.
 
 ## Calibration
 

@@ -27,6 +27,9 @@ Later in the same session:
   printed parts are now PETG. They pass the strength estimates in normal use, but
   the nose and drive cup need a motor limit of 0.2 N.m to meet the target in a stall.
 
-**Next:** print the collar and try it on an adapter, measure two valves, order
-the radio test parts from [shopping-list.md](shopping-list.md), and open the
-dead Tuya head.
+- Made the first 3D model of the wall box. A safety review found faults in the
+  battery side, listed in [design.md](design.md#wall-box). They are still open.
+
+**Next:** settle the battery faults and draw the circuit. Print the head's collar
+and try it on an adapter, measure two valves, order the radio test parts from
+[shopping-list.md](shopping-list.md), and open the dead Tuya head.

@@ -18,6 +18,7 @@
 | D12 | ZBT-2 as the Thread border router | Proposed | Separate from the working Zigbee network |
 | D13 | Printed parts with off-the-shelf metal hardware | Agreed | Must be makeable at home at a reasonable cost |
 | D14 | PETG for the printed parts | Agreed for the prototype | Easier to print than ASA. Switch the nose and collar to ASA if the adapter runs above about 60 C |
+| D15 | Wall box lifts off its plate to charge | Proposed | No radiator has a socket nearby |
 
 ## Rejected
 
@@ -39,6 +40,8 @@
 | Q2 | How much push can the plastic adapter take before it slips? | Motor force limit |
 | Q3 | Does the Waveshare 1.28 board sleep at a low enough current? | Ready-made board or bare display |
 | Q4 | Can the dead Tuya head supply an M30 nut and gears? | First rig |
+| Q5 | How big is the Waveshare 1.28 board, and at what current does it charge? | Screen ring, fuses, charging safety |
+| Q6 | What should a valve do when its battery is flat, and is there a boiler bypass if all valves shut? | Frost and boiler protection |
 
 ## Answered
 
