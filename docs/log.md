@@ -40,6 +40,7 @@ Later in the same session:
 - A second safety check found a build step that had you solder beside a fitted
   cell. The step now has you take the cell out first. The cut-off is now
   45 C, not 60 C, so that it should stop charging a hot cell sooner.
+- [Priced the parts](costs.md) for one radiator and for eight.
 
 **Next:** have the board and wiring checked. Buy one screen board, measure its thickness and
 sleep current. Print the head's collar and try it on an adapter, measure two

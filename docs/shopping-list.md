@@ -1,7 +1,6 @@
 # Shopping list: one prototype
 
-Buy for one radiator only. Prices are from search results on 2026-12-24 and need
-checking. "Any" means the specification matters, not the brand.
+Buy for one radiator only. [Costs](costs.md) has prices, shops and totals. "Any" means the specification matters, not the brand.
 
 ## Radio test
 
@@ -16,7 +15,7 @@ checking. "Any" means the specification matters, not the brand.
 
 | Item | Qty | Notes |
 |---|---|---|
-| N20 motor with encoder, 6 V, about 298:1 | 2 | Stated stall torque of at least 3 kg.cm. Encoder must run at 3.3 V |
+| N20 motor with encoder, 6 V, about 298:1 | 2 | Stated stall torque of at least 3 kg.cm. Encoder must run at 3.3 V. The best UK one found falls a little short: see [Costs](costs.md) |
 | DRV8833 motor driver module | 1 | Any |
 | INA219 current sensor module | 1 | Any |
 | M5 x 20 hex screw, M5 thin nut, 4 mm steel ball, M8 x 6 flat-ended grub screw | 1 of each | The pushing parts. The full list of small screws is in the 3D model |
