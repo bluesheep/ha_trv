@@ -23,5 +23,10 @@ Later in the same session:
 - Made the first 3D model of the valve head and checked its fit, motion and
   metal strength. Its valve sizes come from photos.
 
-**Next:** decide whether to avoid custom metal parts, order the radio test parts from [shopping-list.md](shopping-list.md),
-measure two valves, and open the dead Tuya head.
+- Redesigned the head without custom metal parts, so it can be made at home. The
+  printed parts pass the strength estimates, with little to spare in a motor
+  stall.
+
+**Next:** print the collar and try it on an adapter, measure two valves, order
+the radio test parts from [shopping-list.md](shopping-list.md), and open the
+dead Tuya head.

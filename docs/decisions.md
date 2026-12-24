@@ -16,6 +16,7 @@
 | D10 | M30x1.5 collar, screwed onto the existing adapters | Agreed | Every radiator has the same clamp-on adapter, with an M30-size thread on its outer end. It stays in place. Thread still to be measured |
 | D11 | Round touch screen on the wall box | Agreed in principle | Local control. Must stay off until touched |
 | D12 | ZBT-2 as the Thread border router | Proposed | Separate from the working Zigbee network |
+| D13 | Printed parts with off-the-shelf metal hardware | Agreed | Must be makeable at home at a reasonable cost |
 
 ## Rejected
 
@@ -26,6 +27,7 @@
 | Tr8x8 lead screw | Back-drives, so the motor would need constant holding current |
 | Zigbee | ESPHome cannot present a thermostat or valve over it |
 | Wi-Fi | On battery it is either slow to respond or flat within days |
+| Custom turned brass parts | Three per head, each needing a machine shop |
 | Battery in the head | Heat, bulk, and the same awkward recharging as today |
 
 ## Open questions
@@ -34,7 +36,6 @@
 |---|---|---|
 | Q1 | What does a sleepy Thread device really draw? | Battery size, whether D6 stands |
 | Q2 | How much push can the plastic adapter take before it slips? | Motor force limit |
-| Q5 | Can bought metal parts replace the three custom ones? | Cost and effort per head |
 | Q3 | Does the Waveshare 1.28 board sleep at a low enough current? | Ready-made board or bare display |
 | Q4 | Can the dead Tuya head supply an M30 nut and gears? | First rig |
 
