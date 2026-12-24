@@ -33,6 +33,11 @@ Later in the same session:
   current and free pins.
 - Drew the wiring. Nothing has been built or powered.
 
-**Next:** have the wiring checked. Buy one screen board, measure its thickness and
+- Switched to one 21700 cell. The box is being redrawn round it, so the wall box
+  parts of `design.md` and the shopping list still describe the two-cell version.
+- Designed the [wall box board](../hardware/wall-box/README.md) for JLCPCB to
+  assemble. It passes KiCad's checks but has not been made or tested.
+
+**Next:** have the board and wiring checked. Buy one screen board, measure its thickness and
 sleep current. Print the head's collar and try it on an adapter, measure two
 valves, and open the dead Tuya head.

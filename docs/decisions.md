@@ -6,20 +6,20 @@
 |---|---|---|---|
 | D1 | Separate valve head and wall box | Agreed | Original idea; keeps battery, radio and sensor away from heat |
 | D2 | ESPHome firmware | Agreed | Already used for the motorised blinds |
-| D3 | Battery first: two 21700 cells, charged over USB-C | Proposed | No radiator has a convenient socket; aims for more than a year per charge |
+| D3 | Battery first: one 21700 cell, charged over USB-C | Agreed | No radiator has a convenient socket. Estimated 300-450 days per charge in a smaller, simpler box |
 | D4 | N20 geared DC motor with encoder | Proposed | Compact, enough torque, real position feedback, usable current signal |
 | D5 | M5x0.8 self-locking screw | Proposed | Holds position unpowered |
 | D6 | ESP32-C6 with Thread | Agreed in principle | Responsive on battery. Depends on bench test 1 |
 | D7 | Flat Cat6 lead between head and box | Proposed | Eight wires, unobtrusive, any length off the shelf |
 | D8 | Control loop runs in the wall box | Proposed | Heating survives a Home Assistant or network failure |
-| D9 | DRV8214 motor driver on the PCB | Proposed | Senses current and stall, and counts motor turns. If that proves accurate, the encoder can go |
+| D9 | DRV8833 motor driver and INA219 current sensor | Proposed | Hardware current limit set by resistors, starting at 0.2 A. A DRV8214 could replace the encoder in a later version |
 | D10 | M30x1.5 collar, screwed onto the existing adapters | Agreed | Every radiator has the same clamp-on adapter, with an M30-size thread on its outer end. It stays in place. Thread still to be measured |
 | D11 | Round touch screen on the wall box | Agreed in principle | Local control. Must stay off until touched |
 | D12 | ZBT-2 as the Thread border router | Proposed | Separate from the working Zigbee network |
 | D13 | Printed parts with off-the-shelf metal hardware | Agreed | Must be makeable at home at a reasonable cost |
 | D14 | PETG for the printed parts | Agreed for the prototype | Easier to print than ASA. Switch the nose and collar to ASA if the adapter runs above about 60 C |
 | D15 | Wall box lifts off its plate to charge | Proposed | No radiator has a socket nearby |
-| D16 | Stock 40 x 60 mm perfboard for the prototype | Agreed | No cutting or drilling, and no copper strips to cut |
+| D16 | Custom board, assembled by JLCPCB | Agreed | No bare chips to solder at home. Replaces perfboard |
 | D17 | V-0 PETG, one-time fuses and a heat cut-off for the wall box | Agreed | Battery safety review |
 
 ## Rejected
