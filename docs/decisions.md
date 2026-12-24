@@ -7,7 +7,7 @@
 | D1 | Separate valve head and wall box | Agreed | Original idea; keeps battery, radio and sensor away from heat |
 | D2 | ESPHome firmware | Agreed | Already used for the motorised blinds |
 | D3 | Battery first: one 21700 cell, charged over USB-C | Agreed | No radiator has a convenient socket. Estimated 300-450 days per charge in a smaller, simpler box |
-| D4 | N20 geared DC motor with encoder | Proposed | Compact, enough torque, real position feedback, usable current signal |
+| D4 | N20 geared DC motor with encoder | Agreed | Small, light, real position feedback, usable current signal. Torque from one cell still to be tested |
 | D5 | M5x0.8 self-locking screw | Proposed | Holds position unpowered |
 | D6 | ESP32-C6 with Thread | Agreed in principle | Responsive on battery. Depends on bench test 1 |
 | D7 | Flat Cat6 lead between head and box | Proposed | Eight wires, unobtrusive, any length off the shelf |
@@ -27,7 +27,7 @@
 | Option | Why |
 |---|---|
 | 28BYJ-48 stepper, direct drive | About 0.4x the torque needed. A 5:1 gear gives 1.5x, but adds bulk, and lost steps go unnoticed |
-| NEMA 17 + TMC2209, as in the blinds | Too large and heavy to hang on a valve |
+| NEMA 17 + TMC2209, as in the blinds | Looked at twice. About 130 g and 50 mm square on a plastic adapter. Needs about 4:1 gearing, and a booster because the driver needs 4.75 V. Saves about 4 GBP a radiator at best |
 | Tr8x8 lead screw | Back-drives, so the motor would need constant holding current |
 | Zigbee | ESPHome cannot present a thermostat or valve over it |
 | Wi-Fi | On battery it is either slow to respond or flat within days |
@@ -44,6 +44,7 @@
 | Q4 | Can the dead Tuya head supply an M30 nut and gears? | First rig |
 | Q5 | How thick is the bare Waveshare 1.28 board? | Screen ring and clamp |
 | Q6 | What should a valve do when its battery is flat, and is there a boiler bypass if all valves shut? | Frost and boiler protection |
+| Q7 | Drop the touch screen and put everything on one board? | Cost: about 28 GBP less per radiator, a rough estimate. Would change D11, D16 and the box |
 
 ## Answered
 

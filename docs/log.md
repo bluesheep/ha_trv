@@ -41,6 +41,9 @@ Later in the same session:
   cell. The step now has you take the cell out first. The cut-off is now
   45 C, not 60 C, so that it should stop charging a hot cell sooner.
 - [Priced the parts](costs.md) for one radiator and for eight.
+  At about 102-110 GBP each it costs too much: a Sonoff TRVZB is 22-25 and an
+  Aqara W600 42-50. One board without the touch screen might bring it to 65-70.
+- Looked again at a NEMA 17 stepper with a TMC2209, and kept the N20 motor.
 
 **Next:** have the board and wiring checked. Buy one screen board, measure its thickness and
 sleep current. Print the head's collar and try it on an adapter, measure two
