@@ -33,8 +33,8 @@ Later in the same session:
   current and free pins.
 - Drew the wiring. Nothing has been built or powered.
 
-- Switched to one 21700 cell. The box is being redrawn round it, so the wall box
-  parts of `design.md` and the shopping list still describe the two-cell version.
+- Switched to one 21700 cell and redrew the box round it and the new circuit
+  board. It is 20 mm shorter.
 - Designed the [wall box board](../hardware/wall-box/README.md) for JLCPCB to
   assemble. It passes KiCad's checks but has not been made or tested.
 

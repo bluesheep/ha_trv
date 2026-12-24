@@ -42,15 +42,15 @@ tab. Buy the screen board first and measure its thickness.
 
 | Item | Qty | Notes |
 |---|---|---|
-| Protected 21700 cell, button top, about 75 mm | 2 | Same model, bought together. The radio test cell can be one of them |
-| Perfboard, 40 x 60 mm, double-sided | 1 | Mounting holes 55.2 x 35.2 mm apart |
-| Adafruit DRV8833 breakout (3297) | 1 | The wall box is drawn round this one |
-| INA219 chip, SOT-23-8, and adapter board | 1 of each | The usual ready-made module is too big |
+| Protected 21700 cell, raised button, about 75 mm | 1 | The radio test cell will do. The button must stand out more than 1.2 mm |
+| Wall box circuit board, assembled | 1 | [Order files and steps](../hardware/wall-box/README.md). Have it checked first |
 | KSD9700 thermal cut-off, 60 C, normally closed | 1 | No more than 8 mm wide and 4 mm thick |
-| 1 A fast axial wire fuse | 6 | Three in use, three spare. Must break at least 50 A |
-| SparkFun RJ45 breakout (BOB-00716) and jack | 1 | |
-| SHT4x temperature and humidity breakout | 1 | |
-| 2-pin GH1.25 lead and 12-way SH1.0 lead | 1 of each | Try the battery plug before buying more |
+| 1 A fast axial wire fuse | 3 | One in use, two spare. Must break at least 50 A |
+| Adafruit SHT41 or SHT45 breakout, STEMMA QT | 1 | The sensor corner is drawn round this one. Turn off its power light |
+| JST PH 2-pin plug with 150 mm leads, 22 AWG | 2 | One for the cell, one for testing. Colours vary, so go by the + on the board |
+| 2-pin GH1.25 lead, plugs both ends, 100 mm | 1 | Pin 1 to pin 1. Try it in the screen board before buying more |
+| 12-way SH1.0 lead, plugs both ends, 100 mm | 1 | Pin 1 to pin 1. Many are sold reversed |
+| 4-way SH1.0 lead (Qwiic or STEMMA QT), 100 mm | 1 | Room sensor |
 | V-0 PETG filament | 1 spool | Such as Prusament PETG V0 |
 
 ## Tools

@@ -9,8 +9,8 @@
 | R3 | Set valve position, 0-100% | Home Assistant `valve` entity with position, plus a `number` |
 | R4 | Calibrate both ends | Automatic, from motor current; manual override available |
 | R5 | Connect to Home Assistant | ESPHome |
-| R6 | Stop batteries being a chore | Large rechargeable cells in the wall box, which lifts off to charge over USB-C about once a year |
-| R7 | Hand-solderable or made by JLCPCB | Modules for the prototype, assembled PCB for the rollout |
+| R6 | Stop batteries being a chore | A large rechargeable cell in the wall box, which lifts off to charge over USB-C about once a year |
+| R7 | Hand-solderable or made by JLCPCB | Small parts fitted by JLCPCB; the rest plugs in |
 | R8 | Respond quickly | Commands act within a few seconds, on battery |
 | R9 | Local control | Round touch screen on the wall box |
 
@@ -22,7 +22,7 @@ Position is defined as **0% = valve shut, 100% = fully open**.
  radiator valve                                wall box, away from the heat
 +------------------+   flat white Cat6 lead   +--------------------------------+
 | motor + encoder  |==========================| ESP32-C6     motor driver      |
-| lead screw       |   (8 wires, RJ45)        | 2 x 21700    USB-C charging    |
+| lead screw       |   (8 wires, RJ45)        | 1 x 21700    USB-C charging    |
 | pipe temp sensor |                          | temp/humidity  touch screen    |
 +------------------+                          +--------------------------------+
                                                    | Thread
@@ -171,26 +171,30 @@ its owner. Nothing has been made from it yet.
 
 | Outside | Front and screen removed |
 |---|---|
-| ![Square white box with a round screen low on the front](images/wall-box-model.png) | ![Back tray with two cells, two fuses, circuit board, cable socket and sensor corner](images/wall-box-inside.png) |
+| ![Wide white box with a round screen low on the front](images/wall-box-model.png) | ![Back tray with one cell, its fuse and heat cut-off, circuit board, cable socket and sensor corner](images/wall-box-inside.png) |
 
-- **Size:** 108 mm wide, 107 mm high and 32 mm deep.
+- **Size:** 108 mm wide, 87 mm high and about 28 mm deep.
+- **Cell:** one protected 21700 with a raised button, about 75 mm long.
 - **Charging:** no radiator has a socket nearby, so the box lifts off a hidden
   wall plate and is charged elsewhere. The valve stays where it is meanwhile.
-  The screen board charges at 0.5 A, so a full charge takes 20 hours or more:
-  use several attended sessions, or charge the cells in a separate charger.
+  The screen board charges at 0.5 A, so a full charge takes about 10 to 12
+  hours. Stay nearby: use a few daytime sessions, or a separate charger.
 - **Room sensor:** in its own vented corner at the bottom, walled off from the
-  warm electronics.
-- **Circuit board:** a stock 40 x 60 mm perfboard, used uncut. Hole spacing is
-  taken from [Adafruit's](https://www.adafruit.com/product/4785) (55.2 x 35.2 mm);
-  other makes may differ.
+  warm electronics. It takes Adafruit's 25.5 x 17.7 mm board.
+- **Circuit board:** [our own, 60 x 47.5 mm](../hardware/wall-box/README.md),
+  held by four screws.
 - **Printed parts:** five. The shell, back, ring and clamp are flame-retardant
   (V-0) PETG. The wall plate is plain PETG.
-- **Reversed cells:** a recess round each plus contact is meant to keep a
-  reversed cell from connecting. It only works if the cell's button stands out
-  more than about 1.2 mm.
-- **Strength:** for a 100 N tug on the cable, the wall plate is estimated at a
-  safety factor of 2.3 and the back at 2.15, against a target of 2. A poor print
-  could break at about 70 N. Drops, heat and wear on the catches were not tested.
+- **Reversed cell:** a recess round the plus contact is meant to keep a reversed
+  cell from connecting. It only works if the button stands out more than about
+  1.2 mm. The circuit board has a second guard, which does not help while USB is
+  plugged in.
+- **Cable clip:** the plug's clip faces the wall. A notch in the box's bottom edge
+  should let a fingertip reach it. Try this on a print.
+- **Strength:** for a 100 N tug on the cable, the estimated safety factors are 2.0
+  for the wall plate, 2.1 for the back and 2.4 for the ledge under the circuit
+  board, against a target of 2. A poor print could break at about 70 N. Drops,
+  heat and wear on the catches were not tested.
 
 ### Battery protection
 
@@ -199,16 +203,16 @@ deal with them. None has been built or tested.
 
 | Fault | Now |
 |---|---|
-| Circuit not drawn | Drawn in the model's Wiring tab, with the network socket on a breakout board |
-| Fuses too large | One-time 1 A fuse at each cell and another in the screen board's lead |
-| Nothing cut off a hot cell | 60 C cut-off between the cells, in line for charging and use |
+| Circuit not drawn | Drawn as a [schematic](../hardware/wall-box/wall-box-schematic.pdf) and a circuit board |
+| Fuses too large | One-time 1 A fuse at the cell and another in the screen board's supply |
+| Nothing cut off a hot cell | 60 C cut-off pressed against the cell, in line for charging and use |
 | Leads could be crushed | More room, and fences round the nearest screw posts |
 | Plain PETG burns | V-0 PETG for the case |
 | Tripped resettable fuse stays hot | One-time fuses, which do not |
 
-The cut-off only senses heat where it touches the cells, and V-0 plastic will not
+The cut-off only senses heat where it touches the cell, and V-0 plastic will not
 contain a burning cell. **Someone who knows lithium cells should check the wiring
-before any go in.**
+before one goes in.**
 
 ### Wiring
 
@@ -223,17 +227,17 @@ signals:
 | 7 | IO3 | Encoder A (cable 3), through 1 kohm |
 | 8 | IO6 | Pipe sensor (cable 7), with 4.7 kohm to cable 5 |
 | 9 | RXD (IO17) | Encoder B (cable 4), through 1 kohm |
-| 10 | TXD (IO16) | Driver SLP, and 3.3 V for the head (cable 5) |
+| 10 | TXD (IO16) | Driver SLP, and the switch for the head's 3.3 V (cable 5) |
 | 11, 12 | I2C SCL, SDA | Room sensor and INA219 current chip |
 
-- The motor runs from the fused cells through 0.1 ohm, never from the 3.3 V supply.
-- A pin powers the head's encoder and sensor, so they must draw under 15 mA.
-- SLP must not be pulled up to battery voltage.
+- The motor runs from the fused cell through 0.1 ohm, never from the 3.3 V supply.
+- TXD goes high to wake the motor driver and to switch on 3.3 V for the head, which
+  has its own 0.1 A resettable fuse.
 - The motion chip's INT2 shares IO6, so firmware must leave it off. Log over USB,
   because TXD is in use.
 - The battery plug is GH1.25 on the schematic but MX1.25 in shop listings. Try one
-  against the socket before buying several. The board has no reverse-battery
-  protection.
+  against the socket before buying several.
+- Both leads to the screen board must join pin 1 to pin 1.
 
 ## Calibration
 
@@ -269,21 +273,19 @@ reported. A corrected scale can be added once pipe temperatures are logged.
 ## Power
 
 No radiator has a convenient socket, so the battery is the main supply and
-USB-C is only for charging. The wall box has room for bigger cells than a TRV
+USB-C is only for charging. The wall box has room for a bigger cell than a TRV
 head does, which is the main way this design makes batteries less annoying.
 
 Estimated days per charge, from `tools/sizing.py`. This includes the motor and
 ten short looks at the screen each day. The currents are assumptions until bench
 test 1 replaces them.
 
-| Radio | 1 x 18650 | 1 x 21700 | 2 x 21700 |
+| Radio | 1 x 18650 | 1 x 21700 (chosen) | 2 x 21700 |
 |---|---|---|---|
-| Thread, sleepy (250 to 60 uA) | 200-310 | 300-450 | **490-660** |
+| Thread, sleepy (250 to 60 uA) | 200-310 | **300-450** | 490-660 |
 | Wi-Fi, waking every 15 min | 140 | 220 | 380 |
 | Wi-Fi, always on | 4 | 6 | 12 |
 
-- Two parallel cells must be the same model and at the same voltage when first
-  joined, and the pack needs a protection circuit.
 - The encoder and pipe sensor are switched off between moves.
 - Where a cable can be hidden, the wall box can sit nearer a socket and stay
   plugged in. Use thicker 26 AWG cable for runs over about 3 m, because the
