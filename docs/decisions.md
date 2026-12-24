@@ -20,7 +20,7 @@
 | D14 | PETG for the printed parts | Agreed for the prototype | Easier to print than ASA. Switch the nose and collar to ASA if the adapter runs above about 60 C |
 | D15 | Wall box lifts off its plate to charge | Proposed | No radiator has a socket nearby |
 | D16 | One custom board with the radio, charger and room sensor, assembled by JLCPCB | Agreed | No bare chips to solder at home, and no screen board to buy |
-| D17 | V-0 PETG, one-time fuses and a heat cut-off for the wall box | Agreed | Battery safety review |
+| D17 | One-time fuse and a heat cut-off for the wall box, printed in ordinary PETG | Agreed | Battery safety review. Flame-retardant (V-0) PETG was dropped on 2026-12-24: ordinary PETG is already in stock. It keeps burning once lit, so charge on a surface that can't burn, and stay nearby |
 
 ## Rejected
 
