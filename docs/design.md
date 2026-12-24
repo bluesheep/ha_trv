@@ -139,6 +139,13 @@ its owner. Nothing has been made from it yet.
 | Grey plastic adapter | **Not tested.** Probably the weak link |
 | Printed fits, heat, motor torque | Not tested |
 
+Still missing before a head can be built:
+
+- The small circuit board behind the RJ45 socket is only an outline. It has no
+  tracks or holes yet.
+- There is under 1 mm behind the motor, so its wires must leave from the side.
+- The valve, motor and socket sizes need measuring.
+
 The pipe temperature sensor should clip to the copper pipe. The plastic adapter
 would insulate one inside the head.
 
