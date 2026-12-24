@@ -4,7 +4,7 @@
 
 | # | Requirement | How it is met |
 |---|---|---|
-| R1 | Report battery level | Fuel gauge in the wall box: percentage, voltage, charging state |
+| R1 | Report battery level | Battery voltage measured by the screen board, giving an approximate percentage |
 | R2 | Report valve position, 0-100% | Motor shaft encoder, scaled between the calibrated ends |
 | R3 | Set valve position, 0-100% | Home Assistant `valve` entity with position, plus a `number` |
 | R4 | Calibrate both ends | Automatic, from motor current; manual override available |
@@ -173,34 +173,67 @@ its owner. Nothing has been made from it yet.
 |---|---|
 | ![Square white box with a round screen low on the front](images/wall-box-model.png) | ![Back tray with two cells, two fuses, circuit board, cable socket and sensor corner](images/wall-box-inside.png) |
 
-- **Size:** 98 mm wide, 102 mm high and 32 mm deep.
+- **Size:** 108 mm wide, 107 mm high and 32 mm deep.
 - **Charging:** no radiator has a socket nearby, so the box lifts off a hidden
   wall plate and is charged elsewhere. The valve stays where it is meanwhile.
+  The screen board charges at 0.5 A, so a full charge takes 20 hours or more:
+  use several attended sessions, or charge the cells in a separate charger.
 - **Room sensor:** in its own vented corner at the bottom, walled off from the
   warm electronics.
-- **Printed parts:** five, about 117 g of PETG.
+- **Circuit board:** a stock 40 x 60 mm perfboard, used uncut. Hole spacing is
+  taken from [Adafruit's](https://www.adafruit.com/product/4785) (55.2 x 35.2 mm);
+  other makes may differ.
+- **Printed parts:** five. The shell, back, ring and clamp are flame-retardant
+  (V-0) PETG. The wall plate is plain PETG.
 - **Reversed cells:** a recess round each plus contact is meant to keep a
   reversed cell from connecting. It only works if the cell's button stands out
   more than about 1.2 mm.
-- **Screen board size:** a guess, 40 mm across and 6 mm deep. Only the ring and
-  its clamp depend on it.
 - **Strength:** for a 100 N tug on the cable, the wall plate is estimated at a
-  safety factor of 2.1 and the back at 2.8, against a target of 2. A poor print
-  could break sooner. Drops, heat and wear on the catches were not tested.
+  safety factor of 2.3 and the back at 2.15, against a target of 2. A poor print
+  could break at about 70 N. Drops, heat and wear on the catches were not tested.
 
-**Don't fit cells yet.** A safety review found these faults, all still open:
+### Battery protection
 
-| Fault | Proposed change |
+A safety review of the first version found six faults. These changes are meant to
+deal with them. None has been built or tested.
+
+| Fault | Now |
 |---|---|
-| The battery circuit is not drawn, and a bare RJ45 socket does not fit stripboard | One checked wiring diagram for named modules, and a breakout board for the socket |
-| The two 2 A fuses could let about 4 A flow without tripping, through a small plug that is often rated 1 A | About 1.1 A at each cell, plus a 1 A fuse in the screen board's lead, once currents are measured |
-| Charging current is unconfirmed and nothing cuts off a hot cell | Measure it, and add a cut-off at about 60 C against the cells |
-| Battery leads pass close to the shell's screw posts and could be crushed | Shorten the cell shelf by 4 mm at each end |
-| Plain PETG keeps burning once lit | Flame-retardant (V-0) PETG for the shell, back and clamp |
-| A tripped fuse can get hotter than PETG can stand | Hold it clear of the plastic |
+| Circuit not drawn | Drawn in the model's Wiring tab, with the network socket on a breakout board |
+| Fuses too large | One-time 1 A fuse at each cell and another in the screen board's lead |
+| Nothing cut off a hot cell | 60 C cut-off between the cells, in line for charging and use |
+| Leads could be crushed | More room, and fences round the nearest screw posts |
+| Plain PETG burns | V-0 PETG for the case |
+| Tripped resettable fuse stays hot | One-time fuses, which do not |
 
-The review can miss things. Someone qualified should check the wiring and
-charging before any cells go in.
+The cut-off only senses heat where it touches the cells, and V-0 plastic will not
+contain a burning cell. **Someone who knows lithium cells should check the wiring
+before any go in.**
+
+### Wiring
+
+The Waveshare ESP32-C6-Touch-LCD-1.28 schematic gives its 12-way SH1.0 socket these
+signals:
+
+| Pin | Signal | Goes to |
+|---|---|---|
+| 1, 2 | GND, 3V3 | Ground; supply for the room sensor and current chip |
+| 3, 4 | RESET, BOOT | Nothing |
+| 5, 6 | IO1, IO2 | Motor driver AIN1, AIN2 |
+| 7 | IO3 | Encoder A (cable 3), through 1 kohm |
+| 8 | IO6 | Pipe sensor (cable 7), with 4.7 kohm to cable 5 |
+| 9 | RXD (IO17) | Encoder B (cable 4), through 1 kohm |
+| 10 | TXD (IO16) | Driver SLP, and 3.3 V for the head (cable 5) |
+| 11, 12 | I2C SCL, SDA | Room sensor and INA219 current chip |
+
+- The motor runs from the fused cells through 0.1 ohm, never from the 3.3 V supply.
+- A pin powers the head's encoder and sensor, so they must draw under 15 mA.
+- SLP must not be pulled up to battery voltage.
+- The motion chip's INT2 shares IO6, so firmware must leave it off. Log over USB,
+  because TXD is in use.
+- The battery plug is GH1.25 on the schematic but MX1.25 in shop listings. Try one
+  against the socket before buying several. The board has no reverse-battery
+  protection.
 
 ## Calibration
 
@@ -294,9 +327,8 @@ position and battery. The backlight stays off until the screen is touched.
 | ESP32-C6-Touch-LCD-1.47 | Rectangular | Already used here, but its touch chip needs a third-party component |
 
 Check before committing to the 1.28 board: its sleep current is not published,
-and extra chips on it may draw too much. It has about six spare pins, which is
-just enough. The final PCB could instead carry the bare 1.28 inch display
-module, which avoids both problems.
+and extra chips on it may draw too much. Its battery-sensing resistors alone take
+about 14 uA. A later PCB could instead carry the bare 1.28 inch display module.
 
 ## Extra features
 

@@ -35,6 +35,24 @@ checking. "Any" means the specification matters, not the brand.
 |---|---|---|
 | [Waveshare ESP32-C6-Touch-LCD-1.28](https://www.waveshare.com/esp32-c6-touch-lcd-1.28.htm) | 1 | 20-25 USD. Can wait until the radio test passes |
 
+## Wall box
+
+The full list, including screws, inserts and wire, is in the 3D model's Build it
+tab. Buy the screen board first and measure its thickness.
+
+| Item | Qty | Notes |
+|---|---|---|
+| Protected 21700 cell, button top, about 75 mm | 2 | Same model, bought together. The radio test cell can be one of them |
+| Perfboard, 40 x 60 mm, double-sided | 1 | Mounting holes 55.2 x 35.2 mm apart |
+| Adafruit DRV8833 breakout (3297) | 1 | The wall box is drawn round this one |
+| INA219 chip, SOT-23-8, and adapter board | 1 of each | The usual ready-made module is too big |
+| KSD9700 thermal cut-off, 60 C, normally closed | 1 | No more than 8 mm wide and 4 mm thick |
+| 1 A fast axial wire fuse | 6 | Three in use, three spare. Must break at least 50 A |
+| SparkFun RJ45 breakout (BOB-00716) and jack | 1 | |
+| SHT4x temperature and humidity breakout | 1 | |
+| 2-pin GH1.25 lead and 12-way SH1.0 lead | 1 of each | Try the battery plug before buying more |
+| V-0 PETG filament | 1 spool | Such as Prusament PETG V0 |
+
 ## Tools
 
 - Calipers and a luggage scale, for the valve measurements.

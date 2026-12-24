@@ -19,6 +19,8 @@
 | D13 | Printed parts with off-the-shelf metal hardware | Agreed | Must be makeable at home at a reasonable cost |
 | D14 | PETG for the printed parts | Agreed for the prototype | Easier to print than ASA. Switch the nose and collar to ASA if the adapter runs above about 60 C |
 | D15 | Wall box lifts off its plate to charge | Proposed | No radiator has a socket nearby |
+| D16 | Stock 40 x 60 mm perfboard for the prototype | Agreed | No cutting or drilling, and no copper strips to cut |
+| D17 | V-0 PETG, one-time fuses and a heat cut-off for the wall box | Agreed | Battery safety review |
 
 ## Rejected
 
@@ -40,7 +42,7 @@
 | Q2 | How much push can the plastic adapter take before it slips? | Motor force limit |
 | Q3 | Does the Waveshare 1.28 board sleep at a low enough current? | Ready-made board or bare display |
 | Q4 | Can the dead Tuya head supply an M30 nut and gears? | First rig |
-| Q5 | How big is the Waveshare 1.28 board, and at what current does it charge? | Screen ring, fuses, charging safety |
+| Q5 | How thick is the bare Waveshare 1.28 board? | Screen ring and clamp |
 | Q6 | What should a valve do when its battery is flat, and is there a boiler bypass if all valves shut? | Frost and boiler protection |
 
 ## Answered
@@ -48,4 +50,6 @@
 - **Sockets:** none convenient at any radiator (2026-12-24).
 - **Valves:** they look like Danfoss RA, all with the same clamp-on M30 adapter
   (2026-12-24).
+- **Screen board:** 37.5 mm round with a foot at the USB-C end, 39.5 mm overall.
+  Charges at 0.5 A (Waveshare drawing and schematic, 2026-12-24).
 - **Parts:** some ESP32 boards in stock, no motor encoders; happy to buy.
