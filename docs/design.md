@@ -205,7 +205,7 @@ deal with them. None has been built or tested.
 |---|---|
 | Circuit not drawn | Drawn as a [schematic](../hardware/wall-box/wall-box-schematic.pdf) and a circuit board |
 | Fuses too large | One-time 1 A fuse at the cell and another in the screen board's supply |
-| Nothing cut off a hot cell | 60 C cut-off pressed against the cell, in line for charging and use |
+| Nothing cut off a hot cell | 45 C cut-off pressed against the cell, in line for charging and use |
 | Leads could be crushed | More room, and fences round the nearest screw posts |
 | Plain PETG burns | V-0 PETG for the case |
 | Tripped resettable fuse stays hot | One-time fuses, which do not |
@@ -216,9 +216,11 @@ before one goes in.**
 
 A second check, on the one-cell version, left these open:
 
-- **Charging a hot cell:** most lithium cells should not be charged above about
-  45 C, but the cut-off opens at about 60 C, give or take 5 C. A 45 C cut-off of
-  the same size would stop charging sooner. Not decided.
+- **Tripped cut-off:** the cut-off was changed from 60 C to 45 C, because most
+  lithium cells should not be charged above about 45 C. One KSD9700 datasheet
+  lists it as opening at 45 C and closing at 25 C, each give or take 5 C. So once
+  tripped, the box may stay off until it is cooled to about 20 C. The valve stays
+  where it was.
 - **Motor run time:** no hardware limits it, so the firmware must stop the motor
   after a set time.
 - **Network sockets:** the lead fits real network equipment. The labels are the

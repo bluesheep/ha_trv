@@ -25,7 +25,7 @@ LCSC = {
 }
 
 BLOCKS = {
-    "power": ("Battery input", "The cell's own fuse and the 60 C cut-off are in the lead to J1.\n"
+    "power": ("Battery input", "The cell's own fuse and the 45 C cut-off are in the lead to J1.\n"
               "Q1 blocks a reversed cell while USB is unplugged."),
     "screen": ("Screen board", "J3 matches the 12-way socket on the Waveshare ESP32-C6-Touch-LCD-1.28.\n"
                "Both plugs must be wired pin 1 to pin 1."),

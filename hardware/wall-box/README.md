@@ -13,7 +13,7 @@ The [schematic](wall-box-schematic.pdf) is grouped by job.
 
 | Ref | Goes to | Type | Pins |
 |---|---|---|---|
-| J1 | Cell, through its fuse and 60 °C cut-off | JST PH, 2-way | 1 +, 2 − |
+| J1 | Cell, through its fuse and 45 °C cut-off | JST PH, 2-way | 1 +, 2 − |
 | J2 | Screen board BAT socket | JST GH, 2-way | 1 −, 2 + |
 | J3 | Screen board 12-way socket | JST SH, 12-way | Same numbers as the screen board |
 | J4 | Valve head | RJ45, **not Ethernet** | 1 M+, 2 M−, 3 ENC A, 4 ENC B, 5 3.3 V, 6 GND, 7 pipe sensor, 8 GND |

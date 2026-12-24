@@ -1470,7 +1470,7 @@
   )
   (rectangle (start 20 30) (end 140 105) (stroke (width 0.2) (type default)) (fill (type none)) (uuid 00e800e7-4632-5adc-b9f2-8dea02bf56f0))
   (text "Battery input" (at 23 36 0) (effects (font (size 2.2 2.2) bold) (justify left bottom)) (uuid 2a7f8cb1-bf28-554b-bda7-089e734e3de7))
-  (text "The cell's own fuse and the 60 C cut-off are in the lead to J1.\nQ1 blocks a reversed cell while USB is unplugged." (at 23 103 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid 133841a4-4d4f-5207-8901-3c3cb95df6a4))
+  (text "The cell's own fuse and the 45 C cut-off are in the lead to J1.\nQ1 blocks a reversed cell while USB is unplugged." (at 23 103 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid 73b7ec40-7947-5901-94cf-2971b48adb8e))
   (symbol (lib_id "Connector_Generic:Conn_01x02") (at 44.45 57.15 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 535a29ad-cc46-54f1-a952-29dbd998b0f7)
     (property "Reference" "J1" (at 44.45 52.11 0) (effects (font (size 1.27 1.27))))
     (property "Value" "CELL" (at 44.45 54.11 0) (effects (font (size 1.27 1.27))))

@@ -44,7 +44,7 @@ tab. Buy the screen board first and measure its thickness.
 |---|---|---|
 | Protected 21700 cell, raised button, about 75 mm | 1 | The radio test cell will do. The button must stand out more than 1.2 mm |
 | Wall box circuit board, assembled | 1 | [Order files and steps](../hardware/wall-box/README.md). Have it checked first |
-| KSD9700 thermal cut-off, 60 C, normally closed | 1 | No more than 8 mm wide and 4 mm thick |
+| KSD9700 thermal cut-off, 45 C, normally closed | 1 | No more than 8 mm wide and 4 mm thick. Also sold normally open, which won't work |
 | 1 A fast axial wire fuse | 3 | One in use, two spare. Must break at least 50 A |
 | Adafruit SHT41 or SHT45 breakout, STEMMA QT | 1 | The sensor corner is drawn round this one. Turn off its power light |
 | JST PH 2-pin plug with 150 mm leads, 22 AWG | 2 | One for the cell, one for testing. Colours vary, so go by the + on the board |
