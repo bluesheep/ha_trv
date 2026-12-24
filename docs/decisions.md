@@ -34,6 +34,7 @@
 | Custom turned brass parts | Three per head, each needing a machine shop |
 | Battery in the head | Heat, bulk, and the same awkward recharging as today |
 | Round touch screen (Waveshare ESP32-C6-Touch-LCD-1.28) | 18.80 GBP a radiator, plus leads and a separate room sensor. The drawings are in the git history at `49c9747` |
+| Four AA batteries in the wall box | Turned down. Cheaper and no charging, but still batteries to swap, and a bigger box |
 
 ## Open questions
 
