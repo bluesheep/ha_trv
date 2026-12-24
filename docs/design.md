@@ -66,8 +66,9 @@ Those figures came from search excerpts, so check them against the datasheets.
 Design targets: **120 N** of push and **at least 7 mm** of travel, enough to
 cover the 9.0-14.5 mm range with room to fit the head unloaded.
 
-- **Valve connection:** M30x1.5, the usual UK thread and the one the existing
-  smart heads use. Any adapter already fitted stays on the valve.
+- **Valve connection:** a separate, swappable mount. M30x1.5 comes first, as the
+  usual UK thread, but it is **not confirmed** here: the existing heads seem to
+  clamp on, which could mean grooved valve necks (such as Danfoss RA) instead.
 - **Motor:** 6 V N20 geared DC motor with a magnetic encoder, about 298:1. Look
   for at least 3 kg.cm stall torque: listings for the "same" motor range from
   about 1 to 10. That gives a 2.3x margin straight from the cell, with no boost
