@@ -24,8 +24,8 @@ Later in the same session:
   metal strength. Its valve sizes come from photos.
 
 - Redesigned the head without custom metal parts, so it can be made at home. The
-  printed parts pass the strength estimates, with little to spare in a motor
-  stall.
+  printed parts are now PETG. They pass the strength estimates in normal use, but
+  the nose and drive cup need a motor limit of 0.2 N.m to meet the target in a stall.
 
 **Next:** print the collar and try it on an adapter, measure two valves, order
 the radio test parts from [shopping-list.md](shopping-list.md), and open the

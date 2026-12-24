@@ -105,12 +105,14 @@ cover the 9.0-14.5 mm range with room to fit the head unloaded.
   hardware, not only in firmware.
 - **Screw:** M5x0.8 or finer. It self-locks, so the valve holds position with
   the motor off. A Tr8x8 printer lead screw would be pushed back by the pin.
-- **Load path:** printed ASA, with metal only at the wear points: the M5 thread,
+- **Load path:** printed plastic, with metal only at the wear points: the M5 thread,
   the pin contact and the motor shaft. Custom metal would cost too much per
   head. Plastic creeps under constant load near heat, so expect some calibration
   drift and recalibrate now and then.
-- **Printed parts:** ASA for the head. PLA is unsuitable because it softens at
-  about 60 C. PETG is fine for the wall box.
+- **Printed parts:** PETG, which is easy to print at home. It softens at about
+  75-80 C, so measure the adapter with the heating at full flow temperature.
+  Above about 60 C, print at least the nose and collar in ASA. PLA softens at
+  55-60 C, so use it only to test fits.
 
 ### First model
 
@@ -127,22 +129,27 @@ its owner. Nothing has been made from it yet.
   brass insert fixed in the printed nose. The screw pushes the pin through a
   steel ball and a flat steel face. The pusher travels 7 mm.
 - **Cable:** the RJ45 socket faces the floor, so the lead drops straight down.
-- **Printed parts:** six, about 85 g of ASA, with no supports: shell, frame,
+- **Printed parts:** six, about 100 g of PETG, with no supports: shell, frame,
   nose, collar, drive cup and pusher.
 - **Bought metal parts:** M5 and M2.5 heat-set inserts, a 3 mm model wheel
   collar, a 4 mm steel ball, and ordinary screws and nuts.
 
-Strength estimates are for a typical print, with 30% taken off for heat. The
-target safety factor is 2.
+Strength estimates are for a typical print. Half of PETG's strength and 30% of
+ASA's is taken off for heat; both figures are assumptions. The target safety
+factor is 2.
 
-| Part | Held shut at 120 N for 1000 hours | Motor stalled at 450 N |
-|---|---|---|
-| Nose | 2.9 | 2.0 |
-| Collar | 3.8 | 2.6 |
-| Drive cup | - | 2.1 (0.3 N.m twist) |
+| Part | Load | PETG | ASA |
+|---|---|---|---|
+| Nose | Held shut, 120 N for 1000 hours | 2.8 | 2.9 |
+| Collar | Held shut, 120 N for 1000 hours | 3.6 | 3.8 |
+| Nose | Motor stall, 450 N | **1.7, too weak** | 2.0 |
+| Collar | Motor stall, 450 N | 2.1 | 2.6 |
+| Drive cup | Motor stall, 0.3 N.m | **1.7, too weak** | 2.1 |
 
-The stall figures have little margin, and **a poor print could break in a stall**.
-The motor current limit therefore has to be in hardware and set well below stall.
+**Limit the motor to 0.2 N.m in hardware**, about two thirds of stall. That
+should bring every PETG part to about 2.5. The design push of 120 N needs about
+0.08 N.m. A poor print could still break in a full stall, and the limit may need
+to be lower still to protect the grey adapter.
 
 Not tested: the grey plastic adapter, printed thread fit, motor torque, wear,
 and real temperatures at the valve.

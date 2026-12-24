@@ -24,7 +24,7 @@ checking. "Any" means the specification matters, not the brand.
 | M2.5 heat-set inserts, up to 5.7 mm long | 4 | For a 3.6 mm hole. One is for practice |
 | 3 mm model wheel collar, 8 x 5 mm, M3 screw | 1 | Such as [Modelcraft 10434](https://www.rapidonline.com/modelcraft-10434-shaft-collar-3mm-with-grub-screw-pack-10-50-9084), a pack of 10 |
 | M3 x 5 grub screw | 1 | Replaces the wheel collar's own, which may be too short |
-| ASA filament | About 85 g | Shell in white, the rest in any colour |
+| PETG filament | About 100 g | Shell in white, the rest in any colour |
 | DS18B20 temperature sensor | 1 | For the pipe |
 | RJ45 breakout board | 2 | One for each end |
 | Flat white Cat6 lead, 2 m | 1 | |

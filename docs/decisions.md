@@ -17,6 +17,7 @@
 | D11 | Round touch screen on the wall box | Agreed in principle | Local control. Must stay off until touched |
 | D12 | ZBT-2 as the Thread border router | Proposed | Separate from the working Zigbee network |
 | D13 | Printed parts with off-the-shelf metal hardware | Agreed | Must be makeable at home at a reasonable cost |
+| D14 | PETG for the printed parts | Agreed for the prototype | Easier to print than ASA. Switch the nose and collar to ASA if the adapter runs above about 60 C |
 
 ## Rejected
 
