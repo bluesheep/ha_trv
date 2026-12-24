@@ -11,13 +11,8 @@ SPACE = uuid.UUID("6f0c3c0e-6a43-4a5e-9a52-1f3f6f1f2b10")
 FONT = "(effects (font (size 1.27 1.27))"
 
 # block -> top left corner on an A3 sheet, and how its parts are spaced
-AREAS = {
-    "power": (12, 14), "usb": (310, 14), "supply": (458, 14),
-    "mcu": (12, 132), "sensor": (350, 132),
-    "motor": (12, 260), "head": (300, 260),
-}
-SIZES = {"power": (290, 110), "usb": (140, 110), "supply": (120, 110),
-         "mcu": (330, 120), "sensor": (228, 120), "motor": (280, 120), "head": (278, 108)}
+AREAS = {"power": (12, 12), "motor": (182, 12), "mcu": (12, 84), "sensor": (292, 84), "head": (12, 174)}
+SIZES = {"power": (168, 68), "motor": (226, 68), "mcu": (278, 86), "sensor": (116, 86), "head": (396, 66)}
 
 
 def uid(name):
@@ -68,7 +63,7 @@ def text(s, x, y, size=1.27, bold=False):
 def main():
     root = uid("root")
     libs, out = {}, []
-    flags = {"CELL_IN", "GND", "HEAD_3V3", "VBAT", "VBUS"}
+    flags = {"BAT_IN", "GND", "3V3"}
     parts = [dict(p) for p in PARTS]
     for i, net in enumerate(sorted(flags)):
         parts.append(dict(ref=f"#FLG{i + 1}", value="PWR_FLAG", symbol="power:PWR_FLAG",
@@ -82,14 +77,14 @@ def main():
         out.append(text(title, x0 + 3, y0 + 6, 2.2, True))
         lines = note.count("\n") + 1
         out.append(text(note, x0 + 3, y0 + h - 2, 1.27) if lines else "")
-        x, y, deep = x0 + 20.0, y0 + 26.0, 0.0
+        x, y, deep = x0 + 20.0, y0 + 22.0, 0.0
         for p in [q for q in parts if q["block"] == name]:
             body, pins = load_symbol(p["symbol"])
             libs[p["symbol"]] = body
             xs = [v[0] for v in pins.values()]
             ys = [v[1] for v in pins.values()]
             half_w, half_h = max(map(abs, xs)), max(map(abs, ys))
-            step = 2 * half_w + 34 if half_w > 1 else 17
+            step = 2 * half_w + 26 if half_w > 1 else 17
             if x + half_w + (14 if half_w > 1 else 4) > x0 + w:
                 x, y, deep = x0 + 20.0, y + deep + 21.0, 0.0
             cx = round((x + half_w) / 1.27) * 1.27
@@ -97,9 +92,9 @@ def main():
             deep = max(deep, 2 * half_h)
             x += step
             fit = "yes" if p["fit"] else "no"
-            above = cy - half_h - 2.5 if half_w > 1 else cy - 1.3
+            above = cy - max(ys) - 4.7 if half_w > 1 else cy - 1.3
             if any(a == 270 for _, _, a in pins.values()) and half_w > 1:
-                above -= 9
+                above -= 7
             tx = cx if half_w > 1 else cx + 2.2
             just = "" if half_w > 1 else " (justify left)"
             hide = " hide" if p["ref"].startswith("#") else ""
@@ -130,8 +125,8 @@ def main():
                            f'(justify {j} bottom)) (uuid {uid("l" + p["ref"] + n)}))\n')
 
     doc = ('(kicad_sch (version 20230121) (generator ha_trv)\n'
-           f'  (uuid {root})\n  (paper "A2")\n'
-           '  (title_block (title "Radiator wall box") (rev "B, untested")\n'
+           f'  (uuid {root})\n  (paper "A3")\n'
+           '  (title_block (title "Radiator wall box") (rev "C, untested")\n'
            '    (comment 1 "Generated from circuit.py. Have the battery side checked before ordering."))\n'
            "  (lib_symbols\n" + "\n".join(libs.values()) + "\n  )\n" + "".join(out)
            + '  (sheet_instances (path "/" (page "1")))\n)\n')

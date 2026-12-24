@@ -31,7 +31,7 @@ GEARMOTOR_EFF = 0.25     # ASSUMED small brushed gearmotor, electrical to shaft
 STROKES_PER_DAY = 6.0    # ASSUMED full-stroke equivalents
 CELL_V, USABLE = 3.7, 0.85
 SELF_DISCHARGE_PER_MONTH = 0.02          # ASSUMED
-PACKS = [("1 x 18650", 3000.0), ("1 x 21700", 5000.0), ("2 x 21700", 10000.0)]
+PACKS = [("LiPo 2000", 2000.0), ("1 x 18650", 3000.0), ("1 x 21700", 5000.0)]
 
 WIFI_WAKE_S, WIFI_WAKE_MA = 4.0, 100.0   # ASSUMED boot + join + API + sleep
 SLEEP_UA = 20.0                          # ASSUMED whole board, deep sleep

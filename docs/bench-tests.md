@@ -6,7 +6,7 @@ independent, so do them in either order.
 ## 1. Thread radio
 
 This is the biggest unknown, so prove it before spending on the rest. Flash
-[radio-test.yaml](../firmware/radio-test.yaml), run it from a cell for a week,
+[radio-test.yaml](../firmware/radio-test.yaml), run it from the pouch for a week,
 and place it where the furthest wall box would go.
 
 | Check | Pass |
@@ -17,7 +17,7 @@ and place it where the furthest wall box would go.
 | Over-the-air update using Maintenance mode | Works |
 
 A 250 uA draw takes about 42 mAh a week, too little to read from battery
-voltage on a full cell. Use a current meter that handles microamps.
+voltage on a full battery. Use a current meter that handles microamps.
 
 ## 2. Survey and measure the valves
 

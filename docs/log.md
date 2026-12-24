@@ -50,5 +50,12 @@ Later in the same session:
   buttons. The board passes KiCad's checks but has not been made or tested.
 - [Priced it again](costs.md): about 80-89 GBP a radiator, not the 65-70 hoped for.
 
-**Next:** have the board and wiring checked. Print the head's collar and try it on an adapter, measure two
+- Changed the wall box again, to [a simple board](../hardware/wall-box/README.md) that three
+  bought modules plug into, one 2000 mAh LiPo pouch, and ordinary PETG. The board can be
+  ordered bare or etched at home with 12 wire links. It passes KiCad's checks but has not
+  been made or tested. The box is 13.5 mm taller and 2.4 mm deeper.
+- The FireBeetle's charger turned out to have no temperature input in use and no time limit,
+  so the 45 C cut-off and the pouch's own circuit matter more.
+
+**Next:** have the circuit checked. Print the head's collar and try it on an adapter, measure two
 valves, and open the dead Tuya head.

@@ -9,8 +9,8 @@
 | R3 | Set valve position, 0-100% | Home Assistant `valve` entity with position, plus a `number` |
 | R4 | Calibrate both ends | Automatic, from motor current; manual override available |
 | R5 | Connect to Home Assistant | ESPHome |
-| R6 | Stop batteries being a chore | A large rechargeable cell in the wall box, which lifts off to charge over USB-C about once a year or less |
-| R7 | Hand-solderable or made by JLCPCB | Every part on the board fitted by JLCPCB; the cell and probe plug in |
+| R6 | Stop batteries being a chore | A rechargeable battery in the wall box, which lifts off to charge over USB-C about once or twice a year |
+| R7 | Hand-solderable, with no bare chips | Bought modules plug into a board whose own parts all have legs |
 | R8 | Respond quickly | Commands act within a few seconds, on battery |
 | R9 | Local control | + and − buttons and two lights on the wall box |
 
@@ -22,7 +22,7 @@ Position is defined as **0% = valve shut, 100% = fully open**.
  radiator valve                                wall box, away from the heat
 +------------------+   flat white Cat6 lead   +--------------------------------+
 | motor + encoder  |==========================| ESP32-C6     motor driver      |
-| lead screw       |   (8 wires, RJ45)        | 1 x 21700    USB-C charging    |
+| lead screw       |   (8 wires, RJ45)        | LiPo pouch   USB-C charging    |
 | pipe temp sensor |                          | temp/humidity  2 buttons       |
 +------------------+                          +--------------------------------+
                                                    | Thread
@@ -33,7 +33,7 @@ Position is defined as **0% = valve shut, 100% = fully open**.
 
 Splitting the unit in two has these advantages over a one-piece TRV:
 
-- The lithium cell stays away from the radiator.
+- The lithium battery stays away from the radiator.
 - Room temperature is measured in the room instead of next to hot metal.
 - The radio is clear of the radiator and pipework.
 - The head has no battery or circuit board to house, so it can be small.
@@ -97,7 +97,7 @@ cover the 9.0-14.5 mm range with room to fit the head unloaded.
   pushes the pin sideways.
 - **Motor:** 6 V N20 geared DC motor with a magnetic encoder, about 298:1. Look
   for at least 3 kg.cm stall torque: listings for the "same" motor range from
-  about 1 to 10. That gives a 2.3x margin straight from the cell, with no boost
+  about 1 to 10. That gives a 2.3x margin straight from the battery, with no boost
   converter.
 - **Force limit:** that motor could push with roughly 280-450 N if it stalled,
   enough to damage a valve or the head, or push the head off its plastic
@@ -161,8 +161,9 @@ Still missing before a head can be built:
 - There is under 1 mm behind the motor, so its wires must leave from the side.
 - The valve, motor and socket sizes need measuring.
 
-The pipe temperature sensor should clip to the copper pipe. The plastic adapter
-would insulate one inside the head.
+The pipe temperature sensor is optional. It goes on the metal between the valve and the
+radiator, or on the radiator close by. The pipe below the valve can be warm even when the
+valve is shut, and the plastic adapter would insulate a sensor inside the head.
 
 ## Wall box
 
@@ -171,86 +172,72 @@ its owner. Nothing has been made from it yet.
 
 | Outside | Front removed |
 |---|---|
-| ![Wide white box with a plus and a minus button on the front](images/wall-box-model.png) | ![Back tray with the cell above one long circuit board](images/wall-box-inside.png) |
+| ![White box with a plus and a minus button on the front](images/wall-box-model.png) | ![Back tray with a flat battery at the top right, above a circuit board with three plug-in modules](images/wall-box-inside.png) |
 
-- **Size:** 108 mm wide, 73.5 mm high and about 31 mm deep.
-- **Cell:** one protected 21700 with a raised button, about 76 mm long.
+- **Size:** 108 mm wide, 87 mm high and 33.6 mm deep.
+- **Battery:** one protected 2000 mAh LiPo pouch, 60 x 38 x 8 mm, in a smooth closed bay
+  with a lid and a little room to swell. It plugs in, so there is nothing to solder near it.
+- **Electronics:** three bought modules plugged into a
+  [simple board](../hardware/wall-box/README.md) that can be ordered bare or etched at home.
 - **Charging:** no radiator has a socket nearby, so the box lifts off a hidden
-  wall plate and is charged elsewhere. The valve stays where it is meanwhile.
-  The charger gives about 0.74 A, so a full charge takes about 7 to 8 hours.
-  Stay nearby: use a few daytime sessions, or a separate charger.
+  wall plate and is charged elsewhere, in about 5 hours. The valve stays where it is
+  meanwhile.
 - **Buttons:** + and − change the target temperature. The red and white lights
   sit between them. Everything else is shown in Home Assistant.
-- **Room sensor:** on a corner of the circuit board that slots partly cut off, in
-  its own vented corner of the box. It reads too warm while charging, and for
-  about an hour after.
-- **Circuit board:** [one board, 86 x 34 mm](../hardware/wall-box/README.md), with
-  every part fitted by the maker.
-- **Printed parts:** five. The shell and back are flame-retardant (V-0) PETG. The
-  wall plate and the two buttons are plain PETG.
-- **Reversed cell:** a recess round the plus contact is meant to keep a reversed
-  cell from connecting. It only works if the button stands out more than about
-  1.2 mm. The circuit board has a second guard, which does not help while USB is
-  plugged in.
+- **Room sensor:** in its own vented corner of the box, away from the radio and charger.
+  It reads too warm while charging, and for about an hour after.
+- **Printed parts:** six, about 125 g of ordinary PETG: shell, back, wall plate, battery
+  lid and two buttons.
 - **Cable clip:** the plug's clip faces the wall. A notch in the box's bottom edge
   should let a fingertip reach it. Try this on a print.
 - **Strength:** for a 100 N tug on the cable, the estimated safety factors are 2.3
-  for the wall plate, 2.1 for the back and 2.1 for the ledge under the circuit
+  for the wall plate, 2.2 for the back and 2.1 for the ledge under the circuit
   board, against a target of 2. A poor print could break at about 70 N. A 350 N
-  yank would break the back. Drops, heat and wear on the catches were not tested.
+  yank would break the back (0.8). Drops, heat and wear on the catches were not tested.
 
 ### Battery protection
 
-A safety review of the first version found six faults. These changes are meant to
-deal with them. None has been built or tested.
+None of this has been built or tested. **Someone who knows lithium batteries should check
+the wiring before one goes in.**
 
-| Fault | Now |
+| Guard | What it is meant to do |
 |---|---|
-| Circuit not drawn | Drawn as a [schematic](../hardware/wall-box/wall-box-schematic.pdf) and a circuit board |
-| Fuses too large | One-time 1 A fuse at the cell |
-| Nothing cut off a hot cell | A probe on the cell that pauses charging at about 47 C, and a 45 C cut-off in line for charging and use |
-| Leads could be crushed | More room, and fences round the nearest screw posts |
-| Plain PETG burns | V-0 PETG for the case |
-| Tripped resettable fuse stays hot | One-time fuses, which do not |
+| Pouch's own circuit | Cuts off at over-charge, over-discharge or a short |
+| One-time 1 A fuse, F1 | Blows if anything after it shorts |
+| 45 C cut-off, resting on the pouch | Opens the battery circuit, for charging and for use |
+| FireBeetle's reversed-battery guard | Blocks a battery plugged in backwards |
+| Closed bay, no screws or pins facing it | Keeps the pouch from being pierced or crushed |
 
-The cut-off only senses heat where it touches the cell, and V-0 plastic will not
-contain a burning cell. **Someone who knows lithium cells should check the wiring
-before one goes in.**
+What is still weak:
 
-A second check, on the earlier one-cell version, left these open:
+- **The charger can't sense heat or cold, and has no time limit.** The earlier one-board
+  version had both. The 45 C cut-off and the pouch's own circuit are the only guards, so
+  charge it only while someone is nearby.
+- **Ordinary PETG keeps burning once lit.** Charge on a surface that can't burn. No plastic
+  box would contain a burning battery.
+- **Tripped cut-off:** one KSD9700 datasheet lists it as opening at 45 C and closing at
+  25 C, each give or take 5 C. Once tripped, the box may stay off until it is cooled to
+  about 20 C. The valve stays where it was.
+- **Reversed plug:** pouch makers don't agree on which wire is +. Check with a meter.
+- **Motor run time:** no hardware limits it, so the firmware must stop the motor after a
+  set time.
+- **Network sockets:** the lead fits real network equipment. The labels are the only guard.
+- **Fuse loading:** charging runs at about 0.54 A, well within the usual 75% for a 1 A fuse.
 
-- **Tripped cut-off:** the cut-off was changed from 60 C to 45 C, because most
-  lithium cells should not be charged above about 45 C. One KSD9700 datasheet
-  lists it as opening at 45 C and closing at 25 C, each give or take 5 C. So once
-  tripped, the box may stay off until it is cooled to about 20 C. The valve stays
-  where it was.
-- **Motor run time:** no hardware limits it, so the firmware must stop the motor
-  after a set time.
-- **Network sockets:** the lead fits real network equipment. The labels are the
-  only guard.
-- **Long charges:** use a separate bay charger where possible.
-
-A third check, on the one-board version, found no fault that a good shop-bought one
-would not have. It read the circuit and build steps, not the copper layout. It can
-miss things, and it raised three points:
-
-- **Fuse loading:** charging runs at 0.74-0.81 A, above the usual 75% for a 1 A fast
-  fuse, so the fuse may blow with nothing wrong. Never bridge it. Ask whoever checks
-  the circuit whether 1.5 A would suit better.
-- **Probe:** tape it to the cell again whenever the cell is taken out or replaced.
-- **Motor run time:** still depends on firmware that has not been written.
+A safety check of this version read the circuit, build steps and box. It found one build
+step that could have let the pouch's two plug pins touch, and that step was changed. It
+can miss things.
 
 ### Wiring
 
-The pin list, charger settings and current limits are in the
+The pin list and current limits are in the
 [board's own notes](../hardware/wall-box/README.md). In outline:
 
-- The cell feeds the charger chip through the 1 A fuse and the heat cut-off. The
-  charger supplies the 3.3 V regulator and the motor driver, from USB when it is
-  plugged in and from the cell when it isn't.
+- The pouch feeds the FireBeetle and the motor driver through the 1 A fuse and the heat
+  cut-off. The FireBeetle makes 3.3 V, and charges the pouch from USB-C.
 - The motor driver limits the motor's current in hardware, starting at 0.2 A.
-- One pin wakes the motor driver and switches on 3.3 V for the head, which has its
-  own 0.1 A resettable fuse.
+- One pin switches on 3.3 V for the room sensor and the head, which has its own 0.1 A
+  resettable fuse. Another wakes the motor driver.
 
 ## Calibration
 
@@ -286,19 +273,19 @@ reported. A corrected scale can be added once pipe temperatures are logged.
 ## Power
 
 No radiator has a convenient socket, so the battery is the main supply and
-USB-C is only for charging. The wall box has room for a bigger cell than a TRV
+USB-C is only for charging. The wall box has room for a bigger battery than a TRV
 head does, which is the main way this design makes batteries less annoying.
 
 Estimated days per charge, from `tools/sizing.py`. This includes the motor. The currents are assumptions until bench
 test 1 replaces them.
 
-| Radio | 1 x 18650 | 1 x 21700 (chosen) | 2 x 21700 |
+| Radio | 2000 mAh pouch (chosen) | 1 x 18650 | 1 x 21700 |
 |---|---|---|---|
-| Thread, sleepy (250 to 60 uA) | 250-450 | **370-610** | 570-820 |
-| Wi-Fi, waking every 15 min | 170 | 250 | 420 |
-| Wi-Fi, always on | 4 | 6 | 12 |
+| Thread, sleepy (250 to 60 uA) | **180-340** | 250-450 | 370-610 |
+| Wi-Fi, waking every 15 min | 120 | 170 | 250 |
+| Wi-Fi, always on | 2 | 4 | 6 |
 
-- The encoder and pipe sensor are switched off between moves.
+- The encoder, pipe sensor and room sensor are switched off when not in use.
 - Where a cable can be hidden, the wall box can sit nearer a socket and stay
   plugged in. Use thicker 26 AWG cable for runs over about 3 m, because the
   motor current drops too much voltage in thin flat leads.

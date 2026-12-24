@@ -1,7 +1,8 @@
-// Routes the wall box board on two layers. make_board.py writes the input and reads the output.
+// Routes the wall box carrier board. make_board.py writes the input and reads the output.
 //   g++ -O2 -std=c++17 -o route route.cpp && ./route < in.txt > out.txt
-// Every net is routed in turn over a 0.1 mm grid. Nets may cross at first, but shared squares
-// get dearer each round until none are shared. Ground is left to the poured copper.
+// Every net is routed in turn over a 0.2 mm grid. Nets may cross at first, but shared squares
+// get dearer each round until none are shared. Tracks go on the back;
+// the dear front layer stands for wire links, which run from hole to hole and never land on a part.
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -11,9 +12,9 @@
 #include <vector>
 using namespace std;
 
-const double G = 0.1, CLEAR = 0.175, EDGE = 0.32, VIA_R = 0.3;
-const int CLASSES = 4;                                   // 0.2, 0.3, 0.4 mm tracks and vias
-const double HALF[CLASSES] = {0.1, 0.15, 0.2, VIA_R};
+const double G = 0.2, CLEAR = 0.37, EDGE = 0.55, VIA_R = 0.9;
+const int CLASSES = 4;                                   // 0.5, 0.8, 1.0 mm tracks and link pads
+const double HALF[CLASSES] = {0.25, 0.4, 0.5, VIA_R};
 const int VIA = 3;
 struct Pad { int net, layers; bool smd; vector<pair<double, double>> pts; };
 struct Net { string name; int cls; vector<int> pads; };
@@ -120,8 +121,8 @@ int main(int argc, char** argv) {
     for (auto& p : pads) {
         double x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
         for (auto& q : p.pts) x0 = min(x0, q.first), x1 = max(x1, q.first), y0 = min(y0, q.second), y1 = max(y1, q.second);
-        for (int y = max(0, int((y0 - 0.8) / G)); y <= min(NY - 1, int((y1 + 0.8) / G) + 1); y++)
-            for (int x = max(0, int((x0 - 0.8) / G)); x <= min(NX - 1, int((x1 + 0.8) / G) + 1); x++) {
+        for (int y = max(0, int((y0 - 1.6) / G)); y <= min(NY - 1, int((y1 + 1.6) / G) + 1); y++)
+            for (int x = max(0, int((x0 - 1.6) / G)); x <= min(NX - 1, int((x1 + 1.6) / G) + 1); x++) {
                 double d = dist(p.pts, x * G, y * G);
                 for (int c = 0; c < CLASSES; c++) {
                     bool near = d < HALF[c] + (p.net < 0 ? 0.02 : CLEAR - 0.01);
@@ -134,7 +135,7 @@ int main(int argc, char** argv) {
     routes.resize(nets.size());
     vector<int> order;
     for (size_t i = 1; i < nets.size(); i++)
-        if (nets[i].name != "GND" && nets[i].pads.size() > 1) order.push_back(i);
+        if (nets[i].pads.size() > 1) order.push_back(i);
     auto span = [&](int k) {
         double x0 = 1e9, x1 = -1e9;
         for (int p : nets[k].pads) x0 = min(x0, pads[p].pts[0].first), x1 = max(x1, pads[p].pts[0].first);
@@ -193,12 +194,12 @@ int main(int argc, char** argv) {
                             int c = cls_at(k, l, id(u, v));
                             if (c < 0) continue;
                             float w = (1 + past[l][id(u, v)]) * (1 + press * used[c][l][id(u, v)]);
-                            w *= (l ? 1.15f : 1.0f) * (1 + 1.5f * (nets[k].cls - c)) * (dx && dy ? 1.4142f : 1.0f);
+                            w *= (l ? 1.0f : 2.0f) * (1 + 1.5f * (nets[k].cls - c)) * (dx && dy ? 1.4142f : 1.0f);
                             if (px || py) w += (px == dx && py == dy) ? 0 : (px * dx + py * dy > 0 ? 0.25f : 2.0f);
                             go(l * N + id(u, v), w);
                         }
                     if (via_ok(k, cell) && cls_at(k, 1 - l, cell) >= 0)
-                        go((1 - l) * N + cell, 14 * (1 + press * (used[VIA][0][cell] + used[VIA][1][cell])) + 6 * past[l][cell]);
+                        go((1 - l) * N + cell, 60 * (1 + press * (used[VIA][0][cell] + used[VIA][1][cell])) + 6 * past[l][cell]);
                 }
                 if (end < 0) { fprintf(stderr, "no path for %s\n", nets[k].name.c_str()); return 1; }
                 vector<int> path;

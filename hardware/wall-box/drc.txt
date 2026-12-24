@@ -1,26 +1,55 @@
 ** Drc report for /home/user/ha_trv/hardware/wall-box/wall-box.kicad_pcb **
-** Created on 2026-12-24 20:17:00 **
+** Created on 2026-12-24 23:51:35 **
 
-** Found 5 DRC violations **
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(58.5000 mm, 26.4000 mm): PCB Text 'VALVE HEAD' on F.Silkscreen
+** Found 44 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(78.2700 mm, 72.9300 mm): Line on F.Silkscreen
+    @(78.3850 mm, 56.5200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(78.3850 mm, 56.5200 mm): Line on F.Silkscreen
+    @(70.5300 mm, 72.9300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(78.3850 mm, 56.5200 mm): Line on F.Silkscreen
+    @(70.5300 mm, 75.6700 mm): Line on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
-    @(0.0000 mm, 0.0000 mm): Rect on Edge.Cuts
-    @(50.6850 mm, 14.2200 mm): Line on F.Silkscreen
+    @(22.5000 mm, 76.3000 mm): Line on Edge.Cuts
+    @(78.3850 mm, 56.5200 mm): Line on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
-    @(0.0000 mm, 0.0000 mm): Rect on Edge.Cuts
-    @(66.2050 mm, 14.2200 mm): Line on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; Severity: warning
-    @(0.0000 mm, 0.0000 mm): Rect on Edge.Cuts
-    @(37.3000 mm, 32.6500 mm): Line on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; Severity: warning
-    @(0.0000 mm, 0.0000 mm): Rect on Edge.Cuts
-    @(46.7000 mm, 32.6500 mm): Line on F.Silkscreen
+    @(22.5000 mm, 76.3000 mm): Line on Edge.Cuts
+    @(93.9050 mm, 56.5200 mm): Line on F.Silkscreen
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(49.5000 mm, 57.5000 mm): Footprint J2
+    @(46.1000 mm, 70.5000 mm): Footprint R1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(94.9000 mm, 56.6000 mm): Footprint R8
+    @(81.7000 mm, 60.4000 mm): Footprint J4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(94.9000 mm, 56.6000 mm): Footprint R8
+    @(94.0500 mm, 53.5600 mm): Footprint J8
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(101.7200 mm, 62.4600 mm): Footprint J9
+    @(94.9000 mm, 59.6000 mm): Footprint R5
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(110.4000 mm, 45.6000 mm): Footprint H3
+    @(91.5100 mm, 40.8600 mm): Footprint J7
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(81.7000 mm, 60.4000 mm): Footprint J4
+    @(94.9000 mm, 59.6000 mm): Footprint R5
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(81.7000 mm, 60.4000 mm): Footprint J4
+    @(71.9000 mm, 74.3000 mm): Footprint F2
 
 ** Found 0 unconnected pads **
 
