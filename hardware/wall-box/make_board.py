@@ -1,9 +1,9 @@
 """Places the parts of circuit.py on the wall box board, routes and checks it.
 
 Run with KiCad's own Python:  /usr/bin/python3 make_board.py
-The routing is kept in wall-box.ses. After moving a part, route again with Freerouting 2.1:
-  /usr/bin/python3 make_board.py export
-  java -jar freerouting-2.1.0.jar -de wall-box.dsn -do wall-box.ses -da
+The routing is kept in routes.txt. After moving a part, route again:
+  /usr/bin/python3 make_board.py export > in.txt
+  g++ -O2 -std=c++17 -o route route.cpp && ./route < in.txt > routes.txt
 Positions are in mm from the board's lower left corner, seen from the parts side.
 """
 import json
@@ -20,41 +20,51 @@ from make_schematic import uid
 
 HERE = Path(__file__).parent
 FOOTPRINTS = Path("/usr/share/kicad/footprints")
-W, H = 60.0, 47.5
-HOLES = [(3.3, 3.3), (39.4, 3.3), (3.3, 44.2), (56.7, 44.2)]
-POWER = {"CELL_IN", "VBAT", "SCREEN_BAT", "VM", "MOTOR_A", "MOTOR_B", "AISEN", "LIM1", "LIM2"}
+W, H = 90.0, 34.0
+HOLES = [(3.3, 30.7), (23.2, 3.3), (86.7, 30.7), (74.0, 3.3)]
+SLOTS = [(81.2, 1.6, 81.2, 8.6), (83.0, 10.4, 87.4, 10.4)]  # keep the board's warmth from the room sensor
+SENSOR_GROUND = [(87.1, 5.0), (88.0, 5.0), (88.95, 5.95), (88.95, 13.0)]
+POWER = {"CELL_IN", "VBAT", "SYS", "VBUS", "MOTOR_A", "MOTOR_B", "AISEN", "LIM1", "LIM2"}
 SUPPLY = {"3V3", "HEAD_3V3", "HEAD_SW"}
 
 # ref: x, y, turn in degrees
 PLACE = {
-    "J1": (52.0, 37.6, 0), "J2": (3.6, 30.4, 270), "J5": (3.3, 12.0, 270),
-    "J3": (18.0, 36.4, 180), "J4": (46.605, 15.9, 0),
-    "Q1": (11.5, 29.5, 90), "R1": (15.5, 30.5, 0), "C1": (15.5, 27.6, 0), "F1": (8.6, 25.0, 90),
-    "C2": (28.5, 34.6, 90), "R2": (20.6, 30.5, 0),
-    "R6": (19.0, 23.0, 0), "U2": (19.0, 18.0, 270), "C7": (24.0, 17.0, 90),
-    "U1": (34.0, 20.5, 180), "C3": (25.6, 23.0, 90), "C4": (29.0, 18.2, 90),
-    "C5": (29.0, 23.6, 90), "C6": (29.4, 14.6, 0),
-    "R3": (40.8, 26.5, 90), "R4": (44.2, 26.5, 90), "R5": (47.6, 26.5, 90),
-    "JP1": (44.2, 22.3, 90), "JP2": (47.6, 22.3, 90),
-    "Q3": (32.5, 37.5, 0), "R7": (36.2, 37.5, 90), "Q2": (39.6, 37.5, 0), "F2": (43.8, 37.0, 90),
-    "C8": (47.0, 37.0, 90),
-    "U3": (53.5, 23.4, 90),
-    "R8": (51.0, 28.4, 90), "R9": (54.0, 28.4, 90), "R10": (57.0, 28.4, 90),
-    "R11": (51.0, 31.9, 90), "R12": (54.0, 31.9, 90), "R13": (57.0, 31.9, 90),
+    # Radio, with its antenna hanging past the left edge
+    "U1": (6.8, 14.0, 90), "C6": (3.0, 1.6, 0), "C7": (7.0, 1.7, 0), "R8": (10.6, 2.2, 90), "C8": (12.2, 2.2, 90),
+    "R9": (18.6, 2.2, 90), "R14": (13.8, 2.2, 90), "R15": (15.4, 2.2, 90), "C9": (17.0, 2.2, 90),
+    "TP1": (7.0, 25.2, 0), "TP2": (9.2, 25.2, 0),
+    # 3.3 V supply
+    "U3": (17.0, 29.0, 0), "C4": (13.2, 29.0, 90), "C5": (23.5, 29.0, 90),
+    # Buttons and lights, in line down the front
+    "SW1": (29.9, 28.0, 0), "SW2": (29.9, 11.0, 0), "D1": (28.2, 19.5, 90), "D2": (31.6, 19.5, 90),
+    "R12": (26.1, 19.5, 90), "R13": (34.5, 19.5, 90), "R10": (25.0, 24.4, 90), "R11": (25.0, 13.0, 90),
+    # USB-C and charger
+    "J2": (42.0, 3.35, 0), "R2": (34.6, 7.2, 90), "R3": (48.3, 7.2, 90), "C2": (48.4, 11.0, 90),
+    "U6": (42.0, 11.4, 90), "U2": (43.0, 18.0, 0),
+    "R7": (39.0, 14.6, 90), "R4": (47.4, 15.6, 0), "R5": (47.4, 17.4, 0), "R6": (47.4, 19.2, 0),
+    "C3": (47.4, 21.4, 0), "C1": (40.0, 22.4, 0),
+    "J3": (39.4, 29.0, 0), "J1": (49.6, 28.2, 0), "Q1": (57.0, 23.6, 90), "R1": (59.8, 24.0, 90),
+    # Valve head and motor driver
+    "J4": (55.9, 15.9, 0), "U4": (65.4, 27.6, 90), "C10": (59.4, 30.2, 90), "C11": (62.6, 22.2, 0),
+    "C12": (66.4, 22.2, 0), "C13": (70.6, 24.6, 90), "R16": (57.2, 30.6, 90),
+    "R20": (75.0, 31.6, 0), "R21": (75.0, 28.8, 0), "R22": (75.0, 26.0, 0),
+    "JP1": (79.6, 28.8, 90), "JP2": (82.4, 27.0, 90), "R17": (79.6, 32.2, 0), "C14": (82.8, 31.4, 90),
+    "U5": (73.4, 10.0, 90),
+    "R24": (72.0, 14.0, 90), "R25": (73.8, 14.0, 90), "R26": (75.6, 14.0, 90),
+    "R27": (72.0, 17.4, 90), "R28": (73.8, 17.4, 90), "R29": (75.6, 17.4, 90),
+    "Q3": (87.0, 24.4, 90), "Q2": (83.0, 22.0, 90), "R23": (79.8, 22.4, 90),
+    "F1": (80.0, 17.4, 90), "C15": (78.0, 13.4, 90),
+    # Room sensor, on its own corner
+    "U7": (86.4, 4.6, 0), "C16": (86.4, 7.0, 0), "R18": (84.2, 14.0, 90), "R19": (86.0, 14.0, 90),
 }
 LABELS = [  # text, x, y, size, turn
-    ("+", 52.0, 40.6, 1.4, 0), ("-", 54.0, 40.6, 1.4, 0), ("CELL", 49.6, 41.3, 1.0, 0),
-    ("SCREEN", 3.4, 26.3, 0.8, 0), ("BAT", 3.4, 25.1, 0.8, 0), ("SCREEN", 18.0, 41.2, 1.0, 0),
-    ("ROOM SENSOR", 5.0, 16.8, 0.8, 0),
-    ("VALVE HEAD >", 34.0, 11.6, 1.2, 0), ("NOT ETHERNET", 34.0, 9.4, 1.2, 0),
-    ("MOTOR LIMIT", 44.2, 31.9, 0.8, 0), ("0.2A", 40.8, 30.2, 0.8, 0),
-    ("+JP1", 44.2, 30.6, 0.8, 0), ("0.4A", 44.2, 29.5, 0.8, 0),
-    ("+JP2", 47.2, 30.6, 0.8, 0), ("0.6A", 47.2, 29.5, 0.8, 0),
-    ("ha_trv wall box  rev A", 20.5, 4.6, 1.0, 0), ("UNTESTED PROTOTYPE", 20.5, 2.8, 1.0, 0),
+    ("+", 49.6, 31.6, 1.4, 0), ("-", 52.6, 31.6, 1.4, 0), ("CELL", 55.2, 33.0, 0.9, 0),
+    ("PROBE", 40.6, 33.4, 0.8, 0),
+    ("VALVE HEAD", 60.4, 8.0, 1.2, 0), ("NOT ETHERNET", 60.4, 5.8, 1.2, 0),
+    ("LIMIT", 81.6, 24.4, 0.8, 0),
+    ("+ WARMER", 29.9, 24.0, 0.8, 0), ("- COOLER", 29.9, 15.0, 0.8, 0),
+    ("ha_trv wall box rev B", 12.5, 33.0, 0.9, 0), ("UNTESTED", 24.4, 33.0, 0.9, 0),
 ]
-HIDE_REFS = {"JP1", "JP2", "J1", "J2", "J3", "J4", "J5"}
-
-
 def at(x, y):
     return VECTOR2I(FromMM(x), FromMM(H - y))
 
@@ -124,8 +134,7 @@ def build():
         fp.SetOrientationDegrees(turn)
         fp.Reference().SetTextSize(VECTOR2I(FromMM(0.8), FromMM(0.8)))
         fp.Reference().SetTextThickness(FromMM(0.12))
-        if p["ref"] in HIDE_REFS:
-            fp.Reference().SetLayer(pcbnew.F_Fab)
+        fp.Reference().SetLayer(pcbnew.F_Fab)  # too crowded to print them
         if not p["fit"]:
             fp.SetAttributes(fp.GetAttributes() | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
         board.Add(fp)
@@ -135,9 +144,7 @@ def build():
                 pad.SetSize(VECTOR2I(FromMM(0.6), FromMM(0.6)))
             if (p["ref"], pad.GetNumber()) in lookup:
                 pad.SetNet(lookup[(p["ref"], pad.GetNumber())])
-            elif pad.GetNumber() == "MP":
-                pad.SetNet(lookup[("J1", "2")])
-            if pad.GetNetname() == "GND" and p["ref"] in ("U1", "U2", "U3", "C5", "J3", "J5"):
+            if pad.GetNetname() == "GND" and p["ref"] in ("U1", "U2", "U3", "U4", "U5", "U6", "C12", "J1", "J2", "J4"):
                 pad.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
     for i, (x, y) in enumerate(HOLES):
         fp = pcbnew.FootprintLoad(str(FOOTPRINTS / "MountingHole.pretty"), "MountingHole_2.7mm_M2.5")
@@ -172,7 +179,62 @@ def build():
     edge.SetLayer(pcbnew.Edge_Cuts)
     edge.SetWidth(FromMM(0.1))
     board.Add(edge)
+    for x0, y0, x1, y1 in SLOTS:  # 1 mm wide, milled right through
+        dx, dy = (0.5, 0) if x0 == x1 else (0, 0.5)
+        for a, b in (((x0 - dx, y0 - dy), (x1 - dx, y1 - dy)), ((x0 + dx, y0 + dy), (x1 + dx, y1 + dy))):
+            side = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_SEGMENT)
+            side.SetStart(at(*a))
+            side.SetEnd(at(*b))
+            side.SetLayer(pcbnew.Edge_Cuts)
+            side.SetWidth(FromMM(0.1))
+            board.Add(side)
+        ko = pcbnew.ZONE(board)
+        ko.SetIsRuleArea(True)
+        for allow in (ko.SetDoNotAllowTracks, ko.SetDoNotAllowVias, ko.SetDoNotAllowCopperPour):
+            allow(True)
+        ko.SetDoNotAllowPads(False)
+        ko.SetDoNotAllowFootprints(False)
+        both = pcbnew.LSET()
+        both.AddLayer(pcbnew.F_Cu)
+        both.AddLayer(pcbnew.B_Cu)
+        ko.SetLayerSet(both)
+        ko.Outline().NewOutline()
+        for x, y in ((x0 - 0.85, y0 - 0.85), (x1 + 0.85, y0 - 0.85), (x1 + 0.85, y1 + 0.85), (x0 - 0.85, y1 + 0.85)):
+            ko.Outline().Append(at(x, y).x, at(x, y).y)
+        board.Add(ko)
+        for (x, y), sign in (((x0, y0), 1), ((x1, y1), -1)):
+            cap = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_ARC)
+            mid = (x - sign * dy, y - sign * dx)
+            cap.SetArcGeometry(at(x - dx, y - dy), at(*mid), at(x + dx, y + dy))
+            cap.SetLayer(pcbnew.Edge_Cuts)
+            cap.SetWidth(FromMM(0.1))
+            board.Add(cap)
+    # No poured copper round the room sensor, so that it follows the air and not the board
+    ko = pcbnew.ZONE(board)
+    ko.SetIsRuleArea(True)
+    ko.SetDoNotAllowCopperPour(True)
+    for allow in (ko.SetDoNotAllowTracks, ko.SetDoNotAllowVias, ko.SetDoNotAllowPads, ko.SetDoNotAllowFootprints):
+        allow(False)
+    both = pcbnew.LSET()
+    both.AddLayer(pcbnew.F_Cu)
+    both.AddLayer(pcbnew.B_Cu)
+    ko.SetLayerSet(both)
+    ko.Outline().NewOutline()
+    for x, y in ((81.2, 0), (W, 0), (W, 10.4), (81.2, 10.4)):
+        ko.Outline().Append(at(x, y).x, at(x, y).y)
+    ko.SetZoneName("SENSOR")
+    board.Add(ko)
+    for pts in (SENSOR_GROUND, [(87.18, 7.0), (88.95, 7.0)]):
+        for a, b in zip(pts, pts[1:]):
+            t = pcbnew.PCB_TRACK(board)
+            t.SetStart(at(*a))
+            t.SetEnd(at(*b))
+            t.SetWidth(FromMM(0.25))
+            t.SetLayer(pcbnew.F_Cu)
+            t.SetNet(lookup[("J1", "2")])
+            board.Add(t)
 
+    stitch(board, False)
     for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
         z = pcbnew.ZONE(board)
         z.SetLayer(layer)
@@ -193,64 +255,80 @@ def build():
     return path
 
 
-def add_classes(text):
-    """KiCad's script export puts every net in one class, so split out the wide ones."""
-    m = re.search(r"\(class kicad_default(.*?)\n      \(circuit(.*?)\n    \)", text, re.S)
-    listed = re.findall(r'"[^"]*"|\S+', m.group(1))
-    wide = {**{n: 400 for n in POWER}, **{n: 300 for n in SUPPLY}}
-    thin = [n for n in listed if n.strip('"') not in wide]
-    out = m.group(0).replace(m.group(1), " " + " ".join(thin))
-    for width, members in ((400, POWER), (300, SUPPLY)):
-        body = re.sub(r"\(width [\d.]+\)", f"(width {width})", m.group(2))
-        out += (f"\n    (class wide{width} " + " ".join(f'"{n}"' for n in sorted(members))
-                + f"\n      (circuit{body}\n    )")
-    text = text.replace(m.group(0), out)
-    # The poured copper joins the ground pads, so the router only has to avoid them
-    text = re.sub(r"\n    \(plane GND \(polygon[^()]*\)\)", "", text)
-    return re.sub(r"\(net GND\s*\(pins (\S+)[^)]*\)", r"(net GND (pins \1)", text)
+def write_input(path):
+    """Everything the router has to join or avoid, in mm from the lower left corner."""
+    board = pcbnew.LoadBoard(str(path))
+    names = sorted(n for n in nets())
+    number = {n: i + 1 for i, n in enumerate(names)}
+    lines = []
+
+    def shape(poly, net, layers, smd):
+        line = poly.Outline(0)
+        pts = [line.CPoint(i) for i in range(line.PointCount())]
+        lines.append(f"{net} {layers} {int(smd)} {len(pts)} " + " ".join(
+            f"{ToMM(p.x):.3f} {H - ToMM(p.y):.3f}" for p in pts))
+
+    def swell(item, extra):
+        poly = pcbnew.SHAPE_POLY_SET()
+        item.TransformShapeToPolygon(poly, pcbnew.F_Cu, FromMM(extra), FromMM(0.005))
+        return poly
+
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            layers = pad.IsOnLayer(pcbnew.F_Cu) + 2 * pad.IsOnLayer(pcbnew.B_Cu)
+            if pad.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:
+                shape(swell(pad, 0.25), -1, 3, False)
+            elif layers:
+                net = number.get(pad.GetNetname(), -1)
+                shape(swell(pad, 0 if net > 0 else 0.16), net, layers, pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD)
+    for t in board.GetTracks():
+        if t.Type() == pcbnew.PCB_VIA_T:
+            ring = pcbnew.SHAPE_POLY_SET()
+            ring.NewOutline()
+            for k in range(16):
+                q = t.GetPosition()
+                ring.Append(q.x + round(FromMM(0.306) * math.cos(k * math.pi / 8)),
+                            q.y + round(FromMM(0.306) * math.sin(k * math.pi / 8)))
+            shape(ring, number[t.GetNetname()], 3, True)  # as a pad, so no other via lands on it
+            continue
+        a, b, r = t.GetStart(), t.GetEnd(), t.GetWidth() / 2
+        n = VECTOR2I(b.y - a.y, a.x - b.x).Resize(int(r))
+        poly = pcbnew.SHAPE_POLY_SET()
+        poly.NewOutline()
+        for q in (a + n, b + n, b - n, a - n):
+            poly.Append(q.x, q.y)
+        shape(poly, number[t.GetNetname()], 1, False)
+    for z in list(board.Zones()) + [z for f in board.GetFootprints() for z in f.Zones()]:
+        if z.GetIsRuleArea() and z.GetDoNotAllowTracks():
+            shape(z.Outline(), -1, 3, False)
+    width = {**{n: 2 for n in POWER}, **{n: 1 for n in SUPPLY}}
+    return (f"{W} {H}\n{len(names)}\n" + "\n".join(f"{n} {width.get(n, 0)}" for n in names)
+                   + f"\n{len(lines)}\n" + "\n".join(lines))
 
 
 def add_routes(board, text):
-    """KiCad's own importer only works in its window, so read the router's file here."""
-    unit = int(re.search(r"\(resolution um (\d+)\)", text).group(1)) * 1000
     names = board.GetNetsByName()
-
-    def point(x, y):
-        return VECTOR2I(round(float(x) / unit * 1e6), round(-float(y) / unit * 1e6))
-
-    seen = set()
-    text = text[text.index("(network_out"):]
-    for chunk in re.split(r"\(net ", text)[1:]:
-        net = names[re.match(r'"?([^"\s)]+)"?', chunk).group(1)]
-        if net.GetNetname() == "GND":
-            continue
-        for layer, width, coords in re.findall(r"\(path (\S+) (\d+)([^)]*)\)", chunk):
-            xy = coords.split()
-            pts = [point(*xy[i:i + 2]) for i in range(0, len(xy), 2)]
-            for a, b in zip(pts, pts[1:]):
-                key = (layer, *sorted([(a.x, a.y), (b.x, b.y)]))
-                if key in seen or a == b:
-                    continue
-                seen.add(key)
-                t = pcbnew.PCB_TRACK(board)
-                t.SetStart(a)
-                t.SetEnd(b)
-                t.SetWidth(round(int(width) / unit * 1e6))
-                t.SetLayer(board.GetLayerID(layer.strip('"')))
-                t.SetNet(net)
-                board.Add(t)
-        for x, y in re.findall(r'\(via "?[^"\s]+"? (\S+) ([^\s)]+)', chunk):
-            v = pcbnew.PCB_VIA(board)
-            v.SetPosition(point(x, y))
-            v.SetWidth(FromMM(0.6))
-            v.SetDrill(FromMM(0.3))
-            v.SetNet(net)
-            board.Add(v)
+    for line in text.splitlines():
+        kind, net, *v = line.split()
+        v = [float(n) for n in v]
+        if kind == "via":
+            t = pcbnew.PCB_VIA(board)
+            t.SetPosition(at(*v))
+            t.SetWidth(FromMM(0.6))
+            t.SetDrill(FromMM(0.3))
+        else:
+            t = pcbnew.PCB_TRACK(board)
+            t.SetLayer(pcbnew.B_Cu if v[0] else pcbnew.F_Cu)
+            t.SetWidth(FromMM(v[1]))
+            t.SetStart(at(v[2], v[3]))
+            t.SetEnd(at(v[4], v[5]))
+        t.SetNet(names[net])
+        board.Add(t)
 
 
-def stitch(board):
-    """Join the two ground areas: a via beside each ground pad,
-    then a loose grid and any patch still cut off."""
+def stitch(board, routed):
+    """Join the two ground areas. Before routing: a via beside each ground pad.
+    After it: a loose grid, and one for any patch still cut off."""
     gnd = board.GetNetsByName()["GND"]
     reach = FromMM(0.3 + 0.2)
     tracks = list(board.GetTracks())
@@ -261,7 +339,7 @@ def stitch(board):
     def free(x, y, apart):
         q = at(x, y)
         spot = pcbnew.SHAPE_CIRCLE(q, reach)
-        return (0.9 < x < W - 0.9 and 0.9 < y < H - 0.9
+        return (0.9 < x < W - 0.9 and 0.9 < y < H - 0.9 and not (x > 80 and y < 11.6)
                 and all(math.dist((x, y), h) > 3.6 for h in HOLES)
                 and all((v - q).EuclideanNorm() > FromMM(apart) for v in vias)
                 and not any(p.GetEffectiveShape().Collide(spot) for p in pads)
@@ -276,12 +354,14 @@ def stitch(board):
         board.Add(v)
         vias.append(v.GetPosition())
 
+    drilled = [p.GetPosition() for p in pads if p.GetNetname() == "GND" and p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
     for p in pads:
-        if p.GetNetname() != "GND" or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD or (
-                p.GetParent().GetReference() == "U1" and p.GetNumber() == "17"):
+        if routed or p.GetNetname() != "GND" or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD or (
+                (p.GetParent().GetReference(), p.GetNumber()) in (("U4", "17"), ("U2", "17"), ("U1", "29"))):
             continue
         x0, y0 = ToMM(p.GetPosition().x), H - ToMM(p.GetPosition().y)
-        if any(math.dist((x0, y0), (ToMM(v.x), H - ToMM(v.y))) < 1.6 for v in vias):
+        if any(math.dist((x0, y0), (ToMM(v.x), H - ToMM(v.y))) < 1.6 for v in vias) or any(
+                math.dist((x0, y0), (ToMM(v.x), H - ToMM(v.y))) < 1.1 for v in drilled):
             continue
         spots = [(x0 + d * math.cos(a), y0 + d * math.sin(a))
                  for d in (0.9, 1.2, 1.5, 1.9, 2.4) for a in (k * math.pi / 8 for k in range(16))]
@@ -298,6 +378,10 @@ def stitch(board):
                 t.SetNet(gnd)
                 board.Add(t)
                 break
+        else:
+            print("no ground via beside", p.GetParent().GetReference(), p.GetNumber(), file=sys.stderr)
+    if not routed:
+        return
 
     for gx in range(1, int(W)):
         for gy in range(1, int(H)):
@@ -328,11 +412,6 @@ def stitch(board):
                 print(f"no room for a via in the ground patch at {x0:.1f}..{x1:.1f}, {y0:.1f}..{y1:.1f}")
 
 
-def export(path, dsn):
-    assert pcbnew.ExportSpecctraDSN(pcbnew.LoadBoard(str(path)), str(dsn))
-    dsn.write_text(add_classes(dsn.read_text()))
-
-
 def prune(board):
     """Drop the short tails the router leaves on some tracks."""
     pads = [p for f in board.GetFootprints() for p in f.Pads()]
@@ -340,7 +419,7 @@ def prune(board):
         tracks = list(board.GetTracks())
         tails = []
         for t in tracks:
-            if t.Type() == pcbnew.PCB_VIA_T:
+            if t.Type() == pcbnew.PCB_VIA_T or t.GetNetname() == "GND":
                 continue
             for end in (t.GetStart(), t.GetEnd()):
                 same = [o for o in tracks + pads if o.GetNetCode() == t.GetNetCode() and o.IsOnLayer(t.GetLayer())
@@ -354,12 +433,12 @@ def prune(board):
             board.Delete(t)
 
 
-def finish(path, ses):
+def finish(path, routes):
     """Add the saved routing, the ground vias and the poured copper."""
     board = pcbnew.LoadBoard(str(path))
-    add_routes(board, ses.read_text())
+    add_routes(board, routes.read_text())
     prune(board)
-    stitch(board)
+    stitch(board, True)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(str(path), board)
 
@@ -378,9 +457,9 @@ if __name__ == "__main__":
     write_project()
     pcb = build()
     if sys.argv[1:] == ["export"]:
-        export(pcb, HERE / "wall-box.dsn")
+        print(write_input(pcb))
         sys.exit()
-    finish(pcb, HERE / "wall-box.ses")
+    finish(pcb, HERE / "routes.txt")
     text = check(pcb)
     placed = {}
     for pad in pcbnew.LoadBoard(str(pcb)).GetPads():

@@ -12,12 +12,12 @@ FONT = "(effects (font (size 1.27 1.27))"
 
 # block -> top left corner on an A3 sheet, and how its parts are spaced
 AREAS = {
-    "power": (20, 30), "screen": (150, 30), "sensor": (300, 30),
-    "motor": (20, 115), "sense": (215, 115),
-    "head": (20, 205),
+    "power": (12, 14), "usb": (310, 14), "supply": (458, 14),
+    "mcu": (12, 132), "sensor": (350, 132),
+    "motor": (12, 260), "head": (300, 260),
 }
-SIZES = {"power": (120, 75), "screen": (140, 75), "sensor": (95, 75),
-         "motor": (185, 80), "sense": (180, 80), "head": (375, 70)}
+SIZES = {"power": (290, 110), "usb": (140, 110), "supply": (120, 110),
+         "mcu": (330, 120), "sensor": (228, 120), "motor": (280, 120), "head": (278, 108)}
 
 
 def uid(name):
@@ -43,7 +43,7 @@ def block_at(text, start):
 
 def load_symbol(lib_id):
     lib, name = lib_id.split(":")
-    text = (LIB / f"{lib}.kicad_sym").read_text()
+    text = ((HERE if lib == "wall-box" else LIB) / f"{lib}.kicad_sym").read_text()
     body = block_at(text, text.index(f'(symbol "{name}"'))
     base = re.search(r'\(extends "([^"]+)"\)', body)
     if base:
@@ -68,11 +68,11 @@ def text(s, x, y, size=1.27, bold=False):
 def main():
     root = uid("root")
     libs, out = {}, []
-    flags = {"CELL_IN", "GND", "3V3", "VM", "HEAD_3V3", "VBAT"}
+    flags = {"CELL_IN", "GND", "HEAD_3V3", "VBAT", "VBUS"}
     parts = [dict(p) for p in PARTS]
     for i, net in enumerate(sorted(flags)):
         parts.append(dict(ref=f"#FLG{i + 1}", value="PWR_FLAG", symbol="power:PWR_FLAG",
-                          footprint="", block="sense", pins={"1": net}, desc="", lcsc="", fit=True))
+                          footprint="", block="sensor", pins={"1": net}, desc="", lcsc="", fit=True))
 
     for name, (x0, y0) in AREAS.items():
         w, h = SIZES[name]
@@ -82,7 +82,7 @@ def main():
         out.append(text(title, x0 + 3, y0 + 6, 2.2, True))
         lines = note.count("\n") + 1
         out.append(text(note, x0 + 3, y0 + h - 2, 1.27) if lines else "")
-        x, y = x0 + 20.0, y0 + 27.0
+        x, y, deep = x0 + 20.0, y0 + 26.0, 0.0
         for p in [q for q in parts if q["block"] == name]:
             body, pins = load_symbol(p["symbol"])
             libs[p["symbol"]] = body
@@ -91,10 +91,10 @@ def main():
             half_w, half_h = max(map(abs, xs)), max(map(abs, ys))
             step = 2 * half_w + 34 if half_w > 1 else 17
             if x + half_w + (14 if half_w > 1 else 4) > x0 + w:
-                x, y = x0 + 20.0, y + 27.0
+                x, y, deep = x0 + 20.0, y + deep + 21.0, 0.0
             cx = round((x + half_w) / 1.27) * 1.27
-            tall = max(0.0, half_h - 12)
-            cy = round((y + tall) / 1.27) * 1.27
+            cy = round((y + half_h) / 1.27) * 1.27
+            deep = max(deep, 2 * half_h)
             x += step
             fit = "yes" if p["fit"] else "no"
             above = cy - half_h - 2.5 if half_w > 1 else cy - 1.3
@@ -130,8 +130,8 @@ def main():
                            f'(justify {j} bottom)) (uuid {uid("l" + p["ref"] + n)}))\n')
 
     doc = ('(kicad_sch (version 20230121) (generator ha_trv)\n'
-           f'  (uuid {root})\n  (paper "A3")\n'
-           '  (title_block (title "Radiator wall box") (rev "A, not yet made or tested")\n'
+           f'  (uuid {root})\n  (paper "A2")\n'
+           '  (title_block (title "Radiator wall box") (rev "B, untested")\n'
            '    (comment 1 "Generated from circuit.py. Have the battery side checked before ordering."))\n'
            "  (lib_symbols\n" + "\n".join(libs.values()) + "\n  )\n" + "".join(out)
            + '  (sheet_instances (path "/" (page "1")))\n)\n')

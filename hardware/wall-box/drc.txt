@@ -1,15 +1,26 @@
 ** Drc report for /home/user/ha_trv/hardware/wall-box/wall-box.kicad_pcb **
-** Created on 2026-12-24 19:06:08 **
+** Created on 2026-12-24 20:04:24 **
 
-** Found 2 DRC violations **
+** Found 5 DRC violations **
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(60.4000 mm, 26.0000 mm): PCB Text 'VALVE HEAD' on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
     @(0.0000 mm, 0.0000 mm): Rect on Edge.Cuts
-    @(43.2900 mm, 27.7200 mm): Line on F.Silkscreen
+    @(52.5850 mm, 14.2200 mm): Line on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
     @(0.0000 mm, 0.0000 mm): Rect on Edge.Cuts
-    @(58.8100 mm, 27.7200 mm): Line on F.Silkscreen
+    @(68.1050 mm, 14.2200 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(0.0000 mm, 0.0000 mm): Rect on Edge.Cuts
+    @(37.3000 mm, 32.6500 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(0.0000 mm, 0.0000 mm): Rect on Edge.Cuts
+    @(46.7000 mm, 32.6500 mm): Line on F.Silkscreen
 
 ** Found 0 unconnected pads **
 
